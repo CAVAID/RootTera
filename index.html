@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KAVA.ID — Bertumbuh Bersama Pangan Lokal Indonesia</title>
+  <meta name="description" content="Ruang digital untuk mengenal, merawat, dan mengembangkan kekayaan pangan lokal Indonesia melalui tanaman umbi.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{heading:['"Playfair Display"','serif'],body:['"Outfit"','sans-serif']},colors:{cream:{50:'#FDFBF7',100:'#FAF7F2',200:'#F0EBE3',300:'#E5DFD5'},olive:{300:'#9CAF88',400:'#7A8B58',500:'#5C6B3C',600:'#4A5630',700:'#3A4326'},sage:{300:'#C5D4C2',400:'#A3B89F',500:'#8FA58B',600:'#6B8567'},earth:{300:'#C4A872',400:'#A07D52',500:'#7A5C3A',600:'#5E4530',700:'#4A3726'}}}}}
+  </script>
+  <style>
+    :root{--bg:#FAF7F2;--bg2:#F0EBE3;--bg3:#E5DFD5;--card:#FFFFFF;--text:#2A2A28;--text2:#5A5A54;--text3:#8A8A82;--olive:#5C6B3C;--olive-l:#7A8B58;--sage:#8FA58B;--earth:#7A5C3A;--earth-l:#A07D52;--border:#E5DFD5;--shadow:0 2px 8px rgba(0,0,0,.06);--shadow-lg:0 12px 40px rgba(0,0,0,.08);--overlay:rgba(250,247,242,.88);--danger:#C0392B}
+    .dark{--bg:#161614;--bg2:#1E1E1C;--bg3:#2A2A28;--card:#222220;--text:#F0EBE3;--text2:#B0B0A8;--text3:#6A6A62;--olive:#9CAF88;--olive-l:#B5C5A0;--sage:#7A9F6E;--earth:#C4A872;--earth-l:#D4BC8A;--border:#333330;--shadow:0 2px 8px rgba(0,0,0,.3);--shadow-lg:0 12px 40px rgba(0,0,0,.4);--overlay:rgba(22,22,20,.88)}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);transition:background .4s,color .4s;overflow-x:hidden}
+    ::selection{background:var(--olive);color:#fff}
+    ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg2)}::-webkit-scrollbar-thumb{background:var(--sage);border-radius:4px}
+    a{color:inherit;text-decoration:none}
+    #loader{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity .6s,visibility .6s}
+    #loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+    .loader-ring{width:48px;height:48px;border:2px solid var(--border);border-top-color:var(--olive);border-radius:50%;animation:spin 1s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .page{display:none}.page.active{display:block;animation:fadeUp .5s ease forwards}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    .rv{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+    .rv.show{opacity:1;transform:translateY(0)}
+    .rv-d1{transition-delay:.1s}.rv-d2{transition-delay:.2s}.rv-d3{transition-delay:.3s}
+    #nav{position:fixed;top:0;left:0;right:0;z-index:7000;background:var(--overlay);backdrop-filter:blur(20px);border-bottom:1px solid transparent;transition:all .3s}
+    #nav.scrolled{border-bottom-color:var(--border)}
+    .nav-lnk{font-size:.84rem;font-weight:500;color:var(--text2);position:relative;padding:6px 0;transition:color .3s;cursor:pointer}
+    .nav-lnk::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1.5px;background:var(--olive);transition:width .3s}
+    .nav-lnk:hover,.nav-lnk.on{color:var(--olive)}
+    .nav-lnk:hover::after,.nav-lnk.on::after{width:100%}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 30px;border-radius:50px;font-family:'Outfit',sans-serif;font-weight:500;font-size:.88rem;cursor:pointer;transition:all .3s;border:none;letter-spacing:.01em}
+    .btn-p{background:var(--olive);color:#fff}.btn-p:hover{background:var(--olive-l);transform:translateY(-2px);box-shadow:0 6px 20px rgba(92,107,60,.25)}
+    .btn-o{background:transparent;color:var(--text);border:1.5px solid var(--border)}.btn-o:hover{border-color:var(--olive);color:var(--olive);transform:translateY(-2px)}
+    .btn-sm{padding:8px 18px;font-size:.78rem;border-radius:8px}
+    .btn-d{background:rgba(192,57,43,.1);color:var(--danger)}.btn-d:hover{background:var(--danger);color:#fff}
+    .btn-e{background:rgba(92,107,60,.1);color:var(--olive)}.btn-e:hover{background:var(--olive);color:#fff}
+    .card{background:var(--card);border-radius:16px;border:1px solid var(--border);overflow:hidden;transition:all .4s}
+    .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--sage)}
+    .img-wrap{position:relative;overflow:hidden;background:var(--bg2)}
+    .img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+    .img-wrap:hover img{transform:scale(1.03)}
+    .img-ov{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s;cursor:pointer}
+    .img-wrap:hover .img-ov{opacity:1}
+    .img-ov span{color:#fff;font-size:.78rem;font-weight:500;background:rgba(0,0,0,.45);padding:7px 14px;border-radius:8px;backdrop-filter:blur(4px)}
+    .img-ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--bg2),var(--bg3));color:var(--text3);gap:6px}
+    .img-ph i{font-size:1.8rem;opacity:.35}.img-ph span{font-size:.7rem;opacity:.45}
+    .badge{display:inline-block;padding:3px 11px;border-radius:50px;font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+    .b-olive{background:rgba(92,107,60,.12);color:var(--olive)}.b-sage{background:rgba(143,165,139,.15);color:var(--sage)}.b-earth{background:rgba(122,92,58,.12);color:var(--earth)}
+    .fi{width:100%;padding:11px 15px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;font-size:.88rem;transition:border-color .3s;outline:none}
+    .fi:focus{border-color:var(--olive)}.fi::placeholder{color:var(--text3)}
+    textarea.fi{resize:vertical;min-height:140px;line-height:1.7}
+    select.fi{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238A8A82' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+    .fl{display:block;font-size:.72rem;font-weight:600;color:var(--text2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em}
+    .modal-bg{position:fixed;inset:0;z-index:8000;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all .3s;padding:16px}
+    .modal-bg.open{opacity:1;visibility:visible}
+    .modal-box{background:var(--card);border-radius:16px;max-width:640px;width:100%;max-height:88vh;overflow-y:auto;padding:28px;box-shadow:var(--shadow-lg);transform:translateY(16px) scale(.97);transition:transform .3s}
+    .modal-bg.open .modal-box{transform:translateY(0) scale(1)}
+    .modal-lg .modal-box{max-width:800px}
+    #toasts{position:fixed;bottom:20px;right:20px;z-index:9500;display:flex;flex-direction:column;gap:8px}
+    .toast{padding:12px 20px;rounded:10px;background:var(--card);color:var(--text);border:1px solid var(--border);box-shadow:var(--shadow-lg);font-size:.82rem;font-weight:500;display:flex;align-items:center;gap:8px;animation:tIn .35s ease forwards;border-radius:10px}
+    .toast.out{animation:tOut .3s ease forwards}
+    @keyframes tIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+    @keyframes tOut{to{opacity:0;transform:translateX(30px)}}
+    #lb{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all .3s;cursor:zoom-out}
+    #lb.open{opacity:1;visibility:visible}
+    #lb img{max-width:90vw;max-height:88vh;object-fit:contain;border-radius:6px}
+    .masonry{columns:3;column-gap:14px}.masonry>div{break-inside:avoid;margin-bottom:14px;border-radius:12px;overflow:hidden;position:relative}
+    @media(max-width:768px){.masonry{columns:2}}@media(max-width:480px){.masonry{columns:1}}
+    .stat-n{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:700;color:#fff;line-height:1}
+    .pg-btn{width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);background:var(--card);color:var(--text2);cursor:pointer;font-size:.82rem;font-weight:500;transition:all .3s;font-family:'Outfit',sans-serif}
+    .pg-btn:hover,.pg-btn.on{background:var(--olive);color:#fff;border-color:var(--olive)}
+    .chip{padding:7px 18px;border-radius:50px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:.78rem;font-weight:500;cursor:pointer;transition:all .3s;white-space:nowrap;font-family:'Outfit',sans-serif}
+    .chip:hover{border-color:var(--olive);color:var(--olive)}.chip.on{background:var(--olive);color:#fff;border-color:var(--olive)}
+    #mob-menu{position:fixed;inset:0;z-index:7500;background:var(--overlay);backdrop-filter:blur(24px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;opacity:0;visibility:hidden;transition:all .3s}
+    #mob-menu.open{opacity:1;visibility:visible}
+    #mob-menu a{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:600;color:var(--text);transition:color .3s;cursor:pointer}
+    #mob-menu a:hover{color:var(--olive)}
+    .dash-sidebar{width:260px;min-height:calc(100vh - 64px);background:var(--bg2);border-right:1px solid var(--border);padding:24px 0}
+    .dash-lnk{display:flex;align-items:center;gap:12px;padding:11px 24px;font-size:.88rem;font-weight:500;color:var(--text2);transition:all .2s;cursor:pointer}
+    .dash-lnk:hover{color:var(--olive);background:rgba(92,107,60,.05)}
+    .dash-lnk.on{color:var(--olive);background:rgba(92,107,60,.1);border-right:3px solid var(--olive)}
+    .dash-lnk i{width:20px;text-align:center}
+    #btt{position:fixed;bottom:20px;left:20px;z-index:7000;width:42px;height:42px;border-radius:50%;background:var(--card);border:1px solid var(--border);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all .3s;box-shadow:var(--shadow)}
+    #btt.vis{opacity:1;visibility:visible}#btt:hover{background:var(--olive);color:#fff;border-color:var(--olive)}
+    .cmt{padding:14px 0;border-bottom:1px solid var(--border)}.cmt:last-child{border-bottom:none}
+    .tl-line{position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--border)}
+    .tl-dot{position:absolute;left:12px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--olive);border:3px solid var(--bg);z-index:1}
+    .prose p{margin-bottom:1.1em;line-height:1.85}.prose strong{font-weight:600;color:var(--text)}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div id="loader">
+  <svg width="52" height="60" viewBox="0 0 60 70" fill="none">
+    <path d="M18 28C18 28 12 18 18 10C24 18 22 28 18 28Z" fill="var(--olive)" opacity=".8"/>
+    <path d="M42 28C42 28 48 18 42 10C36 18 38 28 42 28Z" fill="var(--olive)" opacity=".8"/>
+    <path d="M20 30C20 30 18 42 24 50C28 42 26 30 20 30Z" fill="var(--earth)" opacity=".6"/>
+    <path d="M40 30C40 30 42 42 36 50C32 42 34 30 40 30Z" fill="var(--earth)" opacity=".6"/>
+    <path d="M30 28C30 28 30 44 30 52C28 44 28 28 30 28Z" fill="var(--earth)" opacity=".5"/>
+  </svg>
+  <div class="loader-ring mt-5"></div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="nav">
+  <div class="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between">
+    <a href="#" onclick="go('beranda')" class="flex items-center gap-2.5 flex-shrink-0">
+      <svg width="32" height="38" viewBox="0 0 60 70" fill="none">
+        <path d="M18 28C18 28 12 18 18 10C24 18 22 28 18 28Z" fill="var(--olive)" opacity=".8"/>
+        <path d="M42 28C42 28 48 18 42 10C36 18 38 28 42 28Z" fill="var(--olive)" opacity=".8"/>
+        <path d="M20 30C20 30 18 42 24 50C28 42 26 30 20 30Z" fill="var(--earth)" opacity=".6"/>
+        <path d="M40 30C40 30 42 42 36 50C32 42 34 30 40 30Z" fill="var(--earth)" opacity=".6"/>
+        <path d="M30 28C30 28 30 44 30 52C28 44 28 28 30 28Z" fill="var(--earth)" opacity=".5"/>
+      </svg>
+      <div class="leading-none">
+        <span class="font-heading font-bold text-base tracking-wide" style="color:var(--olive)">KAVA</span><span class="font-heading font-bold text-base" style="color:var(--earth)"> | </span><span class="font-heading font-bold text-base" style="color:var(--earth)">ID</span>
+        <div class="text-[.48rem] font-body font-medium tracking-[.14em] mt-0.5" style="color:var(--text3)">ROOTS OF INDONESIA</div>
+      </div>
+    </a>
+    <div class="hidden md:flex items-center gap-7" id="nav-links">
+      <a class="nav-lnk on" data-p="beranda" onclick="go('beranda')">Beranda</a>
+      <a class="nav-lnk" data-p="tentang" onclick="go('tentang')">Tentang Kami</a>
+      <a class="nav-lnk" data-p="bertumbuh" onclick="go('bertumbuh')">Bertumbuh</a>
+      <a class="nav-lnk" data-p="aktivitas" onclick="go('aktivitas')">Aktivitas</a>
+      <a class="nav-lnk" data-p="kontak" onclick="go('kontak')">Kontak</a>
+    </div>
+    <div class="flex items-center gap-2.5">
+      <button onclick="toggleDark()" class="w-9 h-9 rounded-full flex items-center justify-center border transition-all" style="border-color:var(--border);background:var(--card);color:var(--text2)" aria-label="Dark mode" id="dark-btn"><i class="fa-solid fa-moon text-sm" id="dark-ico"></i></button>
+      <button onclick="openLogin()" id="login-btn" class="btn btn-o btn-sm hidden md:inline-flex"><i class="fa-solid fa-user text-xs"></i> Masuk</button>
+      <button onclick="goToDash()" id="dash-btn" class="btn btn-o btn-sm hidden md:inline-flex" style="display:none"><i class="fa-solid fa-grip text-xs"></i> Dashboard</button>
+      <button onclick="toggleMob()" class="md:hidden w-9 h-9 rounded-full flex items-center justify-center border" style="border-color:var(--border);background:var(--card);color:var(--text2)" aria-label="Menu"><i class="fa-solid fa-bars text-sm"></i></button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mob-menu">
+  <button onclick="toggleMob()" class="absolute top-5 right-5 w-10 h-10 rounded-full flex items-center justify-center" style="color:var(--text)" aria-label="Tutup"><i class="fa-solid fa-xmark text-xl"></i></button>
+  <a onclick="go('Beranda');toggleMob()">Beranda</a>
+  <a onclick="go('Tentang Kami');toggleMob()">Tentang Kami</a>
+  <a onclick="go('bertumbuh');toggleMob()">Bertumbuh</a>
+  <a onclick="go('Aktivitas');toggleMob()">Aktivitas</a>
+  <a onclick="go('Kontak');toggleMob()">kontak</a>
+  <a onclick="openLogin();toggleMob()" id="mob-login" style="font-family:'Outfit',sans-serif;font-size:1rem">Masuk</a>
+  <a onclick="goToDash();toggleMob()" id="mob-dash" style="font-family:'Outfit',sans-serif;font-size:1rem;display:none">Dashboard</a>
+</div>
+
+<!-- MAIN -->
+<main id="app" class="pt-16">
+
+  <!-- ========== BERANDA ========== -->
+  <div id="pg-beranda" class="page active">
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <div class="absolute inset-0" id="hero-wrap">
+        <div class="img-ph absolute inset-0" id="hero-ph"><i class="fa-solid fa-image"></i><span>Klik untuk ganti gambar hero</span></div>
+        <img id="hero-img" class="absolute inset-0 w-full h-full object-cover hidden" alt="Hero">
+        <div class="absolute inset-0" style="background:linear-gradient(to bottom,var(--bg) 0%,transparent 30%,transparent 55%,var(--bg) 100%);opacity:.72"></div>
+        <div class="absolute inset-0" style="background:var(--bg);opacity:.3"></div>
+        <div class="img-ov absolute inset-0 z-10" onclick="trigImg('hero')"><span><i class="fa-solid fa-camera mr-2"></i>Ganti Gambar</span></div>
+        <input type="file" id="up-hero" accept="image/*" class="hidden" onchange="upImg(event,'hero')">
+      </div>
+      <div class="relative z-20 text-center px-5 max-w-3xl mx-auto">
+        <h1 class="font-heading font-extrabold leading-[.95] mb-5" style="font-size:clamp(3.2rem,8vw,6.5rem);color:var(--text)">KAVA.ID</h1>
+        <p class="font-body font-light text-lg md:text-xl leading-relaxed mb-9 max-w-xl mx-auto" style="color:var(--text2)">Ruang digital untuk mengenal, merawat, dan mengembangkan kekayaan pangan lokal Indonesia melalui tanaman umbi.</p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button class="btn btn-p" onclick="go('bertumbuh')">Jelajahi Bertumbuh <i class="fa-solid fa-arrow-right text-sm"></i></button>
+          <button class="btn btn-o" onclick="go('tentang')">Tentang Kami</button>
+        </div>
+      </div>
+      <div class="absolute bottom-7 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5 opacity-40">
+        <span class="text-[.65rem] font-medium tracking-[.18em] uppercase" style="color:var(--text3)">Scroll</span>
+        <div class="w-px h-7" style="background:var(--text3)"></div>
+      </div>
+    </section>
+
+    <!-- Mengapa KAVA.ID -->
+    <section class="py-20 md:py-28 px-5">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-14 rv">
+          <span class="badge b-olive mb-3">Mengapa Kami</span>
+          <h2 class="font-heading font-bold text-3xl md:text-4xl mb-5">Mengapa KAVA.ID</h2>
+          <p class="text-base max-w-xl mx-auto" style="color:var(--text2)">Indonesia menyimpan kekayaan umbi yang luar biasa, namun masih belum tergarap optimal. KAVA.ID hadir menjembatani kesenjangan itu dari Kota Malang.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-7">
+          <div class="text-center p-7 rounded-2xl rv rv-d1" style="background:var(--card);border:1px solid var(--border)">
+            <div class="w-13 h-13 rounded-2xl flex items-center justify-center mx-auto mb-5" style="width:52px;height:52px;background:rgba(92,107,60,.1)"><i class="fa-solid fa-seedling text-xl" style="color:var(--olive)"></i></div>
+            <h3 class="font-heading font-semibold text-xl mb-2.5">Edukasi Pangan Lokal</h3>
+            <p class="text-sm leading-relaxed" style="color:var(--text2)">Menyebarkan pengetahuan mendalam tentang nilai nutrisi, budaya, dan potensi ekonomi tanaman umbi Nusantara.</p>
+          </div>
+          <div class="text-center p-7 rounded-2xl rv rv-d2" style="background:var(--card);border:1px solid var(--border)">
+            <div class="w-13 h-13 rounded-2xl flex items-center justify-center mx-auto mb-5" style="width:52px;height:52px;background:rgba(122,92,58,.1)"><i class="fa-solid fa-recycle text-xl" style="color:var(--earth)"></i></div>
+            <h3 class="font-heading font-semibold text-xl mb-2.5">Regenerative Culture</h3>
+            <p class="text-sm leading-relaxed" style="color:var(--text2)">Mendorong praktik pertanian yang memulihkan tanah, menjaga keanekaragaman, dan berkelanjutan untuk generasi mendatang.</p>
+          </div>
+          <div class="text-center p-7 rounded-2xl rv rv-d3" style="background:var(--card);border:1px solid var(--border)">
+            <div class="w-13 h-13 rounded-2xl flex items-center justify-center mx-auto mb-5" style="width:52px;height:52px;background:rgba(143,165,139,.15)"><i class="fa-solid fa-hand-holding-heart text-xl" style="color:var(--sage)"></i></div>
+            <h3 class="font-heading font-semibold text-xl mb-2.5">Pemberdayaan Petani</h3>
+            <p class="text-sm leading-relaxed" style="color:var(--text2)">Menghubungkan petani umbi lokal dengan pasar, teknologi, dan komunitas yang mendukung kesejahteraan mereka.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Keunggulan Umbi -->
+    <section class="py-20 md:py-28 px-5" style="background:var(--bg2)">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-14 items-center">
+        <div class="rv">
+          <span class="badge b-earth mb-3">Keunggulan</span>
+          <h2 class="font-heading font-bold text-3xl md:text-4xl mb-5">Keunggulan Umbi Indonesia</h2>
+          <p class="text-sm leading-relaxed mb-5" style="color:var(--text2)">Indonesia merupakan rumah bagi ratusan varietas tanaman umbi — dari ubi jalar, singkong, talas, garut, gembili, hingga suweg. Setiap umbi membawa cerita unik tentang budaya, nutrisi, dan ketahanan pangan.</p>
+          <p class="text-sm leading-relaxed mb-6" style="color:var(--text2)">KAVA.ID berkomitmen mendokumentasikan, melestarikan, dan mengembangkan potensi luar biasa dari kekayaan bawah tanah Nusantara ini.</p>
+          <button class="btn btn-p btn-sm" onclick="go('bertumbuh')">Pelajari Lebih Lanjut</button>
+        </div>
+        <div class="img-wrap aspect-[4/3] rounded-2xl rv rv-d2" id="umbi-wrap">
+          <div class="img-ph" id="umbi-ph"><i class="fa-solid fa-image"></i><span>Klik untuk ganti gambar</span></div>
+          <img id="umbi-img" class="hidden" alt="Keunggulan Umbi">
+          <div class="img-ov" onclick="trigImg('umbi')"><span><i class="fa-solid fa-camera mr-2"></i>Ganti Gambar</span></div>
+          <input type="file" id="up-umbi" accept="image/*" class="hidden" onchange="upImg(event,'umbi')">
+        </div>
+      </div>
+    </section>
+
+    <!-- Statistik -->
+    <section class="py-20 md:py-24 px-5" style="background:var(--olive)">
+      <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-7 text-center">
+        <div class="rv"><div class="stat-n" data-t="99">0</div><div class="text-white text-sm mt-2 opacity-70 font-light">Varietas Umbi di Indonesia</div></div>
+        <div class="rv rv-d1"><div class="stat-n" data-t="34">0</div><div class="text-white text-sm mt-2 opacity-70 font-light">Provinsi</div></div>
+        <div class="rv rv-d2"><div class="stat-n" data-t="10">0</div><div class="text-white text-sm mt-2 opacity-70 font-light">Artikel</div></div>
+        <div class="rv rv-d3"><div class="stat-n" data-t="1">0</div><div class="text-white text-sm mt-2 opacity-70 font-light">Pelatihan</div></div>
+      </div>
+    </section>
+
+    <!-- Artikel Terbaru -->
+    <section class="py-20 md:py-28 px-5">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex items-end justify-between mb-10 rv">
+          <div><span class="badge b-olive mb-3">Terbaru</span><h2 class="font-heading font-bold text-3xl md:text-4xl">Artikel Terbaru</h2></div>
+          <button class="btn btn-o btn-sm hidden md:inline-flex" onclick="go('bertumbuh')">Lihat Semua <i class="fa-solid fa-arrow-right text-xs"></i></button>
+        </div>
+        <div id="home-art" class="grid md:grid-cols-3 gap-7"></div>
+        <div class="text-center mt-8 md:hidden"><button class="btn btn-o btn-sm" onclick="go('bertumbuh')">Lihat Semua Artikel</button></div>
+      </div>
+    </section>
+
+    <!-- Aktivitas Terbaru -->
+    <section class="py-20 md:py-28 px-5" style="background:var(--bg2)">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex items-end justify-between mb-10 rv">
+          <div><span class="badge b-earth mb-3">Kegiatan</span><h2 class="font-heading font-bold text-3xl md:text-4xl">Aktivitas Terbaru</h2></div>
+          <button class="btn btn-o btn-sm hidden md:inline-flex" onclick="go('aktivitas')">Lihat Semua <i class="fa-solid fa-arrow-right text-xs"></i></button>
+        </div>
+        <div id="home-act" class="grid md:grid-cols-2 gap-7"></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-20 md:py-28 px-5 relative overflow-hidden" style="background:var(--bg2)">
+      <div class="absolute inset-0 opacity-[.04]" style="background-image:url('data:image/svg+xml,%3Csvg width=\'40\' height=\'40\' viewBox=\'0 0 40 40\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath d=\'M20 20.5V18H0v-2h20v-2l4 3.25-4 3.25z\' fill=\'%235C6B3C\' fill-opacity=\'1\' fill-rule=\'evenodd\'/%3E%3C/svg%3E')"></div>
+      <div class="max-w-3xl mx-auto text-center relative z-10 rv">
+        <h2 class="font-heading font-bold text-3xl md:text-5xl mb-5">Bertumbuh Bersama Kami</h2>
+        <p class="text-base mb-9" style="color:var(--text2)">Bergabunglah dengan komunitas KAVA.ID dari Kota Malang dan jadilah bagian dari pergerakan pangan lokal Indonesia yang lebih berkelanjutan.</p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <input type="email" placeholder="Alamat email Anda" class="fi max-w-xs" id="cta-email">
+          <button class="btn btn-p" onclick="ctaSub()">Bergabung Sekarang</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========== TENTANG KAMI ========== -->
+  <div id="pg-tentang" class="page">
+    <section class="pt-28 pb-16 px-5">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+        <div class="rv">
+          <span class="badge b-olive mb-3">Tentang Kami</span>
+          <h1 class="font-heading font-bold text-4xl md:text-5xl mb-5 leading-tight">Cerita di Balik KAVA.ID</h1>
+          <div class="text-sm leading-relaxed" style="color:var(--text2)" id="about-text">
+            <p class="mb-4">KAVA.ID lahir dari Kota Malang, Jawa Timur — sebuah kota yang dikelilingi oleh kebun dan perkebunan subur. Kami percaya bahwa tanaman umbi yang selama ini dipandang sebelah mata menyimpan potensi luar biasa untuk masa depan pangan Nusantara.</p>
+            <p>Kami percaya bahwa perubahan besar dimulai dari langkah kecil: mengenal, menghargai, dan mengonsumsi apa yang tumbuh di tanah kita sendiri. Dari situ, kita membangun ekosistem pangan yang lebih adil, berkelanjutan, dan berdaulat.</p>
+          </div>
+        </div>
+        <div class="img-wrap aspect-[4/3] rounded-2xl rv rv-d1" id="about-hero-wrap">
+          <div class="img-ph" id="about-hero-ph"><i class="fa-solid fa-image"></i><span>Klik untuk ganti gambar</span></div>
+          <img id="about-hero-img" class="hidden" alt="Tentang KAVA">
+          <div class="img-ov" onclick="trigImg('about-hero')"><span><i class="fa-solid fa-camera mr-2"></i>Ganti Gambar</span></div>
+          <input type="file" id="up-about-hero" accept="image/*" class="hidden" onchange="upImg(event,'about-hero')">
+        </div>
+      </div>
+    </section>
+    <section class="py-16 px-5" style="background:var(--bg2)">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10">
+        <div class="p-7 rounded-2xl rv" style="background:var(--card);border:1px solid var(--border)">
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background:rgba(92,107,60,.1)"><i class="fa-solid fa-eye text-lg" style="color:var(--olive)"></i></div>
+          <h3 class="font-heading font-bold text-2xl mb-3">Visi</h3>
+          <p class="text-sm leading-relaxed" style="color:var(--text2)">Menjadi platform digital terdepan yang mengangkat harkat dan martabat pangan lokal Indonesia, khususnya tanaman umbi, sebagai fondasi ketahanan pangan dan keberlanjutan lingkungan di tingkat nasional hingga global.</p>
+        </div>
+        <div class="p-7 rounded-2xl rv rv-d1" style="background:var(--card);border:1px solid var(--border)">
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background:rgba(122,92,58,.1)"><i class="fa-solid fa-bullseye text-lg" style="color:var(--earth)"></i></div>
+          <h3 class="font-heading font-bold text-2xl mb-3">Misi</h3>
+          <ul class="space-y-2.5 text-sm" style="color:var(--text2)">
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check-circle mt-0.5" style="color:var(--olive)"></i>Mengedukasi masyarakat tentang nilai nutrisi dan budaya umbi</li>
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check-circle mt-0.5" style="color:var(--olive)"></i>Mendukung petani melalui pelatihan dan akses pasar</li>
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check-circle mt-0.5" style="color:var(--olive)"></i>Mendorong inovasi produk berbasis umbi lokal</li>
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check-circle mt-0.5" style="color:var(--olive)"></i>Mempromosikan pertanian regeneratif di seluruh Nusantara</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="py-16 px-5">
+      <div class="max-w-3xl mx-auto text-center rv">
+        <span class="badge b-sage mb-3">Filosofi</span>
+        <blockquote class="font-heading font-semibold text-2xl md:text-3xl leading-snug mb-6">"Akar yang kuat tidak pernah terlihat, namun ia menopang seluruh kehidupan di atasnya. Begitulah tanaman umbi — sederhana di permukaan, luar biasa di dalamnya."</blockquote>
+        <p class="text-sm font-medium" style="color:var(--text3)">— Filosofi KAVA.ID</p>
+      </div>
+    </section>
+    <section class="py-16 px-5" style="background:var(--bg2)">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-12 rv"><span class="badge b-earth mb-3">Tim</span><h2 class="font-heading font-bold text-3xl md:text-4xl">Tim KAVA.ID</h2></div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" id="team-grid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========== BERTUMBUH ========== -->
+  <div id="pg-bertumbuh" class="page">
+    <section class="pt-28 pb-10 px-5">
+      <div class="max-w-6xl mx-auto max-w-2xl rv">
+        <span class="badge b-olive mb-3">Bertumbuh</span>
+        <h1 class="font-heading font-bold text-4xl md:text-5xl mb-3">Bertumbuh</h1>
+        <p class="text-base leading-relaxed" style="color:var(--text2)">Bertumbuh adalah ruang berbagi cerita, pengetahuan, inovasi, dan inspirasi mengenai pangan lokal Indonesia.</p>
+      </div>
+    </section>
+    <section class="pb-6 px-5">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row gap-3 items-start md:items-center justify-between mb-5 rv">
+          <div class="relative w-full md:w-80"><i class="fa-solid fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-sm" style="color:var(--text3)"></i><input type="text" id="art-search" class="fi pl-10" placeholder="Cari artikel..." oninput="filterArt()"></div>
+          <button class="btn btn-p btn-sm editor-only" style="display:none" onclick="openArtModal()"><i class="fa-solid fa-plus text-xs"></i> Tambah Artikel</button>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-7 rv" id="cat-chips"></div>
+      </div>
+    </section>
+    <section class="pb-6 px-5" id="pop-sec">
+      <div class="max-w-6xl mx-auto">
+        <h3 class="text-xs font-semibold uppercase tracking-[.12em] mb-5" style="color:var(--text3)">Artikel Populer</h3>
+        <div id="pop-art" class="grid md:grid-cols-2 gap-5"></div>
+      </div>
+    </section>
+    <section class="pb-16 px-5">
+      <div class="max-w-6xl mx-auto">
+        <h3 class="text-xs font-semibold uppercase tracking-[.12em] mb-5" style="color:var(--text3)">Semua Artikel</h3>
+        <div id="art-grid" class="grid md:grid-cols-3 gap-7"></div>
+        <div id="art-pg" class="flex items-center justify-center gap-2 mt-10"></div>
+      </div>
+    </section>
+    <section id="art-detail" class="hidden pb-16 px-5"><div class="max-w-3xl mx-auto"></div></section>
+  </div>
+
+  <!-- ========== AKTIVITAS ========== -->
+  <div id="pg-aktivitas" class="page">
+    <section class="pt-28 pb-10 px-5">
+      <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-5 rv">
+        <div class="max-w-2xl">
+          <span class="badge b-earth mb-3">Aktivitas</span>
+          <h1 class="font-heading font-bold text-4xl md:text-5xl mb-3">Aktivitas Kami</h1>
+          <p class="text-base leading-relaxed" style="color:var(--text2)">Dokumentasi kegiatan workshop dan pelatihan yang kami selenggarakan dari Kota Malang.</p>
+        </div>
+        <button class="btn btn-p btn-sm editor-only" style="display:none" onclick="openActModal()"><i class="fa-solid fa-plus text-xs"></i> Tambah Aktivitas</button>
+      </div>
+    </section>
+    <section class="pb-16 px-5">
+      <div class="max-w-6xl mx-auto"><div id="act-grid" class="grid md:grid-cols-2 gap-7"></div></div>
+    </section>
+  </div>
+
+  <!-- ========== GALERI ========== -->
+  <div id="pg-galeri" class="page">
+    <section class="pt-28 pb-10 px-5">
+      <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-5 rv">
+        <div>
+          <span class="badge b-sage mb-3">Galeri</span>
+          <h1 class="font-heading font-bold text-4xl md:text-5xl mb-3">Galeri</h1>
+          <p class="text-base" style="color:var(--text2)">Kumpulan visual dari kegiatan dan keindahan umbi Nusantara.</p>
+        </div>
+        <button class="btn btn-p btn-sm editor-only" style="display:none" onclick="document.getElementById('gal-up').click()"><i class="fa-solid fa-plus text-xs"></i> Tambah Foto</button>
+        <input type="file" id="gal-up" accept="image/*" multiple class="hidden" onchange="upGal(event)">
+      </div>
+    </section>
+    <section class="pb-16 px-5"><div class="max-w-6xl mx-auto"><div id="gal-grid" class="masonry"></div></div></section>
+  </div>
+
+  <!-- ========== KONTAK ========== -->
+  <div id="pg-kontak" class="page">
+    <section class="pt-28 pb-10 px-5">
+      <div class="max-w-6xl mx-auto rv">
+        <span class="badge b-olive mb-3">Kontak</span>
+        <h1 class="font-heading font-bold text-4xl md:text-5xl mb-3">Hubungi Kami</h1>
+        <p class="text-base max-w-lg" style="color:var(--text2)">Punya pertanyaan, ingin berkolaborasi, atau sekadar menyapa? Kami senang mendengar dari Anda.</p>
+      </div>
+    </section>
+    <section class="pb-16 px-5">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-10">
+        <form onsubmit="subContact(event)" class="space-y-4 rv">
+          <div><label class="fl">Nama Lengkap</label><input type="text" class="fi" placeholder="Nama Anda" required id="c-name"></div>
+          <div><label class="fl">Email</label><input type="email" class="fi" placeholder="email@contoh.com" required id="c-email"></div>
+          <div><label class="fl">Subjek</label><input type="text" class="fi" placeholder="Topik pesan" required id="c-subj"></div>
+          <div><label class="fl">Pesan</label><textarea class="fi" placeholder="Tulis pesan Anda..." required id="c-msg"></textarea></div>
+          <button type="submit" class="btn btn-p w-full justify-center">Kirim Pesan <i class="fa-solid fa-paper-plane text-sm"></i></button>
+        </form>
+        <div class="rv rv-d1">
+          <div class="space-y-5 mb-7">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(92,107,60,.1)"><i class="fa-solid fa-envelope text-sm" style="color:var(--olive)"></i></div>
+              <div><h4 class="font-semibold text-sm mb-0.5">Email</h4><a href="mailto:halo@kava.id" class="text-sm hover:underline" style="color:var(--text2)">halo@kava.id</a></div>
+            </div>
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(122,92,58,.1)"><i class="fa-brands fa-whatsapp text-sm" style="color:var(--earth)"></i></div>
+              <div><h4 class="font-semibold text-sm mb-0.5">WhatsApp</h4><a href="https://wa.me/6281234567890" target="_blank" class="text-sm hover:underline" style="color:var(--text2)">+62 812-3456-7890</a></div>
+            </div>
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(143,165,139,.15)"><i class="fa-brands fa-instagram text-sm" style="color:var(--sage)"></i></div>
+              <div><h4 class="font-semibold text-sm mb-0.5">Instagram</h4><a href="https://instagram.com/kava.id" target="_blank" class="text-sm hover:underline" style="color:var(--text2)">@kava.id</a></div>
+            </div>
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(92,107,60,.1)"><i class="fa-brands fa-tiktok text-sm" style="color:var(--olive)"></i></div>
+              <div><h4 class="font-semibold text-sm mb-0.5">TikTok</h4><a href="https://tiktok.com/@kava.id" target="_blank" class="text-sm hover:underline" style="color:var(--text2)">@kava.id</a></div>
+            </div>
+          </div>
+          <div class="rounded-2xl overflow-hidden" style="border:1px solid var(--border)">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d253840.652!2d112.68!3d-7.97!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7fbf8381ac47f%3A0x3027a76e352be40!2sMalang%2C%20Kota%20Malang%2C%20Jawa%20Timur!5e0!3m2!1sid!2sid!4v1700000000000" width="100%" height="220" style="border:0" allowfullscreen loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========== DASHBOARD ========== -->
+  <div id="pg-dashboard" class="page">
+    <div class="flex">
+      <aside class="dash-sidebar hidden lg:block flex-shrink-0">
+        <div class="px-6 mb-6"><span class="font-heading font-bold text-sm" style="color:var(--olive)">Dashboard</span><p class="text-xs mt-0.5" style="color:var(--text3)">Panel Editor</p></div>
+        <div class="dash-lnk on" data-d="dash-home" onclick="dashGo('dash-home')"><i class="fa-solid fa-grip"></i>Dashboard</div>
+        <div class="dash-lnk" data-d="dash-art" onclick="dashGo('dash-art')"><i class="fa-solid fa-newspaper"></i>Kelola Artikel</div>
+        <div class="dash-lnk" data-d="dash-act" onclick="dashGo('dash-act')"><i class="fa-solid fa-calendar-check"></i>Kelola Aktivitas</div>
+        <div class="dash-lnk" data-d="dash-gal" onclick="dashGo('dash-gal')"><i class="fa-solid fa-images"></i>Kelola Galeri</div>
+        <div class="dash-lnk" data-d="dash-about" onclick="dashGo('dash-about')"><i class="fa-solid fa-info-circle"></i>Kelola Tentang</div>
+        <div class="dash-lnk mt-4" style="color:var(--danger)" onclick="doLogout()"><i class="fa-solid fa-sign-out-alt"></i>Logout</div>
+      </aside>
+      <div class="lg:hidden fixed bottom-0 left-0 right-0 z-50 flex" style="background:var(--card);border-top:1px solid var(--border)">
+        <button class="flex-1 py-3 flex flex-col items-center gap-1 text-xs" style="color:var(--olive)" onclick="dashGo('dash-home')"><i class="fa-solid fa-grip"></i>Home</button>
+        <button class="flex-1 py-3 flex flex-col items-center gap-1 text-xs" style="color:var(--text2)" onclick="dashGo('dash-art')"><i class="fa-solid fa-newspaper"></i>Artikel</button>
+        <button class="flex-1 py-3 flex flex-col items-center gap-1 text-xs" style="color:var(--text2)" onclick="dashGo('dash-act')"><i class="fa-solid fa-calendar-check"></i>Aktivitas</button>
+        <button class="flex-1 py-3 flex flex-col items-center gap-1 text-xs" style="color:var(--text2)" onclick="dashGo('dash-gal')"><i class="fa-solid fa-images"></i>Galeri</button>
+        <button class="flex-1 py-3 flex flex-col items-center gap-1 text-xs" style="color:var(--danger)" onclick="doLogout()"><i class="fa-solid fa-sign-out-alt"></i>Out</button>
+      </div>
+      <div class="flex-1 p-5 md:p-8 pb-24 lg:pb-8 min-h-screen">
+        <div id="dash-home" class="dash-panel">
+          <h2 class="font-heading font-bold text-2xl mb-6">Selamat Datang, Editor</h2>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <div class="p-5 rounded-xl" style="background:var(--card);border:1px solid var(--border)"><p class="text-xs font-semibold uppercase tracking-wider mb-1" style="color:var(--text3)">Artikel</p><p class="font-heading font-bold text-3xl" style="color:var(--olive)" id="d-arts">0</p></div>
+            <div class="p-5 rounded-xl" style="background:var(--card);border:1px solid var(--border)"><p class="text-xs font-semibold uppercase tracking-wider mb-1" style="color:var(--text3)">Aktivitas</p><p class="font-heading font-bold text-3xl" style="color:var(--earth)" id="d-acts">0</p></div>
+            <div class="p-5 rounded-xl" style="background:var(--card);border:1px solid var(--border)"><p class="text-xs font-semibold uppercase tracking-wider mb-1" style="color:var(--text3)">Galeri</p><p class="font-heading font-bold text-3xl" style="color:var(--sage)" id="d-gals">0</p></div>
+            <div class="p-5 rounded-xl" style="background:var(--card);border:1px solid var(--border)"><p class="text-xs font-semibold uppercase tracking-wider mb-1" style="color:var(--text3)">Komentar</p><p class="font-heading font-bold text-3xl" style="color:var(--earth-l)" id="d-cmts">0</p></div>
+          </div>
+        </div>
+        <div id="dash-art" class="dash-panel" style="display:none">
+          <div class="flex items-center justify-between mb-6"><h2 class="font-heading font-bold text-2xl">Kelola Artikel</h2><button class="btn btn-p btn-sm" onclick="openArtModal()"><i class="fa-solid fa-plus text-xs"></i> Tambah</button></div>
+          <div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr style="color:var(--text3)"><th class="text-left py-3 px-3 font-semibold text-xs uppercase tracking-wider">Judul</th><th class="text-left py-3 px-3 font-semibold text-xs uppercase tracking-wider hidden md:table-cell">Kategori</th><th class="text-left py-3 px-3 font-semibold text-xs uppercase tracking-wider hidden md:table-cell">Tanggal</th><th class="text-right py-3 px-3 font-semibold text-xs uppercase tracking-wider">Aksi</th></tr></thead><tbody id="dash-art-tb"></tbody></table></div>
+        </div>
+        <div id="dash-act" class="dash-panel" style="display:none">
+          <div class="flex items-center justify-between mb-6"><h2 class="font-heading font-bold text-2xl">Kelola Aktivitas</h2><button class="btn btn-p btn-sm" onclick="openActModal()"><i class="fa-solid fa-plus text-xs"></i> Tambah</button></div>
+          <div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr style="color:var(--text3)"><th class="text-left py-3 px-3 font-semibold text-xs uppercase tracking-wider">Judul</th><th class="text-left py-3 px-3 font-semibold text-xs uppercase tracking-wider hidden md:table-cell">Lokasi</th><th class="text-left py-3 px-3 font-semibold text-xs uppercase tracking-wider hidden md:table-cell">Tanggal</th><th class="text-right py-3 px-3 font-semibold text-xs uppercase tracking-wider">Aksi</th></tr></thead><tbody id="dash-act-tb"></tbody></table></div>
+        </div>
+        <div id="dash-gal" class="dash-panel" style="display:none">
+          <div class="flex items-center justify-between mb-6"><h2 class="font-heading font-bold text-2xl">Kelola Galeri</h2><button class="btn btn-p btn-sm" onclick="document.getElementById('gal-up-dash').click()"><i class="fa-solid fa-plus text-xs"></i> Tambah Foto</button><input type="file" id="gal-up-dash" accept="image/*" multiple class="hidden" onchange="upGal(event)"></div>
+          <div id="dash-gal-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+        </div>
+        <div id="dash-about" class="dash-panel" style="display:none">
+          <h2 class="font-heading font-bold text-2xl mb-6">Kelola Tentang Kami</h2>
+          <div class="space-y-5 max-w-2xl">
+            <div><label class="fl">Teks Profil</label><textarea class="fi" id="d-about-text" style="min-height:180px"></textarea></div>
+            <div><label class="fl">Gambar Hero</label><div class="img-wrap aspect-[16/9] rounded-xl cursor-pointer" onclick="trigImg('about-hero')"><div class="img-ph" id="d-about-hero-ph"><i class="fa-solid fa-cloud-upload-alt"></i><span>Klik untuk ganti</span></div><img id="d-about-hero-img" class="hidden" alt="About Hero"></div><input type="file" id="up-about-hero-2" accept="image/*" class="hidden" onchange="upImg(event,'about-hero')"></div>
+            <button class="btn btn-p" onclick="saveAbout()">Simpan Perubahan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="py-14 px-5" style="background:var(--bg2);border-top:1px solid var(--border)">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-9 mb-10">
+      <div>
+        <div class="flex items-center gap-2 mb-3"><span class="font-heading font-bold text-base" style="color:var(--olive)">KAVA</span><span class="font-heading font-bold text-base" style="color:var(--earth)"> | </span><span class="font-heading font-bold text-base" style="color:var(--earth)">ID</span></div>
+        <p class="text-xs leading-relaxed mb-3" style="color:var(--text3)">Bertumbuh bersama pangan lokal Indonesia. Berbasis di Kota Malang, Jawa Timur.</p>
+        <div class="flex gap-2.5">
+          <a href="https://instagram.com/kava.id" target="_blank" class="w-8 h-8 rounded-full flex items-center justify-center text-xs" style="background:var(--card);color:var(--text3);border:1px solid var(--border)" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://tiktok.com/@kava.id" target="_blank" class="w-8 h-8 rounded-full flex items-center justify-center text-xs" style="background:var(--card);color:var(--text3);border:1px solid var(--border)" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="https://wa.me/6281234567890" target="_blank" class="w-8 h-8 rounded-full flex items-center justify-center text-xs" style="background:var(--card);color:var(--text3);border:1px solid var(--border)" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="text-xs font-semibold uppercase tracking-wider mb-3">Navigasi</h4>
+        <ul class="space-y-1.5"><li><a onclick="go('beranda')" class="text-sm cursor-pointer hover:underline" style="color:var(--text3)">Beranda</a></li><li><a onclick="go('tentang')" class="text-sm cursor-pointer hover:underline" style="color:var(--text3)">Tentang Kami</a></li><li><a onclick="go('bertumbuh')" class="text-sm cursor-pointer hover:underline" style="color:var(--text3)">Bertumbuh</a></li><li><a onclick="go('aktivitas')" class="text-sm cursor-pointer hover:underline" style="color:var(--text3)">Aktivitas</a></li><li><a onclick="go('galeri')" class="text-sm cursor-pointer hover:underline" style="color:var(--text3)">Galeri</a></li><li><a onclick="go('kontak')" class="text-sm cursor-pointer hover:underline" style="color:var(--text3)">Kontak</a></li></ul>
+      </div>
+      <div><h4 class="text-xs font-semibold uppercase tracking-wider mb-3">Kategori</h4><ul class="space-y-1.5" id="foot-cats"></ul></div>
+      <div>
+        <h4 class="text-xs font-semibold uppercase tracking-wider mb-3">Kontak</h4>
+        <ul class="space-y-1.5"><li class="text-sm" style="color:var(--text3)">halo@kava.id</li><li class="text-sm" style="color:var(--text3)">+62 812-3456-7890</li><li class="text-sm" style="color:var(--text3)">Malang, Jawa Timur</li></ul>
+      </div>
+    </div>
+    <div class="pt-7 text-center" style="border-top:1px solid var(--border)"><p class="text-xs" style="color:var(--text3)">&copy; 2025 KAVA.ID. Seluruh hak cipta dilindungi. Roots of Indonesia.</p></div>
+  </div>
+</footer>
+
+<!-- MODAL: LOGIN -->
+<div class="modal-bg" id="login-modal">
+  <div class="modal-box" style="max-width:400px">
+    <div class="flex items-center justify-between mb-5"><h3 class="font-heading font-bold text-xl">Masuk</h3><button onclick="closeModal('login-modal')" class="w-8 h-8 rounded-full flex items-center justify-center" style="color:var(--text3)"><i class="fa-solid fa-xmark"></i></button></div>
+    <form onsubmit="doLogin(event)" class="space-y-4">
+      <div><label class="fl">Email</label><input type="email" class="fi" id="l-email" placeholder="editor@kava.id" required></div>
+      <div><label class="fl">Password</label><input type="password" class="fi" id="l-pass" placeholder="Password" required></div>
+      <p class="text-xs" style="color:var(--text3)">Default: editor@kava.id / editor123</p>
+      <button type="submit" class="btn btn-p w-full justify-center">Masuk</button>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: ARTIKEL -->
+<div class="modal-bg modal-lg" id="art-modal">
+  <div class="modal-box">
+    <div class="flex items-center justify-between mb-5"><h3 class="font-heading font-bold text-xl" id="art-m-title">Tambah Artikel</h3><button onclick="closeModal('art-modal')" class="w-8 h-8 rounded-full flex items-center justify-center" style="color:var(--text3)"><i class="fa-solid fa-xmark"></i></button></div>
+    <form onsubmit="subArt(event)" class="space-y-4">
+      <input type="hidden" id="art-eid">
+      <div><label class="fl">Cover</label><div class="img-wrap aspect-video rounded-xl cursor-pointer" onclick="document.getElementById('art-cover-in').click()"><div class="img-ph" id="art-cover-ph"><i class="fa-solid fa-cloud-upload-alt"></i><span>Upload Cover</span></div><img id="art-cover-pv" class="hidden" alt="Cover"></div><input type="file" id="art-cover-in" accept="image/*" class="hidden" onchange="pvArtCover(event)"></div>
+      <div><label class="fl">Judul</label><input type="text" class="fi" id="art-title" placeholder="Judul artikel" required></div>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="fl">Kategori</label><select class="fi" id="art-cat" required><option value="">Pilih</option><option>Pangan Lokal</option><option>Umbi Nusantara</option><option>Budaya</option><option>Regenerative Culture</option><option>Pertanian</option><option>Petani</option><option>Inovasi</option><option>Resep</option><option>Teknologi</option><option>Kesehatan</option></select></div>
+        <div><label class="fl">Penulis</label><input type="text" class="fi" id="art-author" placeholder="Nama" required></div>
+      </div>
+      <div><label class="fl">Tanggal</label><input type="date" class="fi" id="art-date" required></div>
+      <div><label class="fl">Isi Artikel</label><textarea class="fi" id="art-content" style="min-height:220px" placeholder="Tulis isi artikel (mendukung tag HTML)..." required></textarea></div>
+      <div class="flex gap-3 pt-1"><button type="submit" class="btn btn-p flex-1 justify-center">Simpan</button><button type="button" onclick="closeModal('art-modal')" class="btn btn-o flex-1 justify-center">Batal</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: AKTIVITAS -->
+<div class="modal-bg" id="act-modal">
+  <div class="modal-box">
+    <div class="flex items-center justify-between mb-5"><h3 class="font-heading font-bold text-xl" id="act-m-title">Tambah Aktivitas</h3><button onclick="closeModal('act-modal')" class="w-8 h-8 rounded-full flex items-center justify-center" style="color:var(--text3)"><i class="fa-solid fa-xmark"></i></button></div>
+    <form onsubmit="subAct(event)" class="space-y-4">
+      <input type="hidden" id="act-eid">
+      <div><label class="fl">Foto</label><div class="img-wrap aspect-video rounded-xl cursor-pointer" onclick="document.getElementById('act-photo-in').click()"><div class="img-ph" id="act-photo-ph"><i class="fa-solid fa-cloud-upload-alt"></i><span>Upload Foto</span></div><img id="act-photo-pv" class="hidden" alt="Photo"></div><input type="file" id="act-photo-in" accept="image/*" class="hidden" onchange="pvActPhoto(event)"></div>
+      <div><label class="fl">Judul</label><input type="text" class="fi" id="act-title" placeholder="Judul kegiatan" required></div>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="fl">Lokasi</label><input type="text" class="fi" id="act-loc" placeholder="Lokasi" required></div>
+        <div><label class="fl">Tanggal</label><input type="date" class="fi" id="act-date" required></div>
+      </div>
+      <div><label class="fl">Deskripsi</label><textarea class="fi" id="act-desc" placeholder="Deskripsi kegiatan..." required></textarea></div>
+      <div class="flex gap-3 pt-1"><button type="submit" class="btn btn-p flex-1 justify-center">Simpan</button><button type="button" onclick="closeModal('act-modal')" class="btn btn-o flex-1 justify-center">Batal</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: DETAIL AKTIVITAS -->
+<div class="modal-bg" id="act-detail-modal">
+  <div class="modal-box" style="max-width:560px">
+    <div class="flex items-center justify-between mb-4"><h3 class="font-heading font-bold text-xl" id="ad-title"></h3><button onclick="closeModal('act-detail-modal')" class="w-8 h-8 rounded-full flex items-center justify-center" style="color:var(--text3)"><i class="fa-solid fa-xmark"></i></button></div>
+    <div id="ad-body"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div id="lb" onclick="closeLB()"><img id="lb-img" src="" alt="Lightbox"></div>
+<!-- Back to Top -->
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Kembali ke atas"><i class="fa-solid fa-arrow-up text-sm"></i></button>
+<!-- Toasts -->
+<div id="toasts"></div>
+
+<!-- =============================================
+     JAVASCRIPT
+     ============================================= -->
+<script>
+/* 1. KONSTANTA */
+const PER_PAGE=6;
+const CATS=['Pangan Lokal','Umbi Nusantara','Budaya','Regenerative Culture','Pertanian','Petani','Inovasi','Resep','Teknologi','Kesehatan'];
+const SK={art:'kava_art',act:'kava_act',gal:'kava_gal',img:'kava_img',dark:'kava_dark',user:'kava_user',cmt:'kava_cmt',about:'kava_about'};
+const TEAM=[
+  {name:'Laela Amalia',role:'Founder',key:'team-1'},
+  {name:'Anugrah Restu',role:'Researcher',key:'team-2'},
+  {name:'Nur Hidayah',role:'Web Developer',key:'team-3'},
+  {name:'Agam Fietrans',role:'Marketing',key:'team-4'}
+];
+const BCRED={email:'editor@kava.id',pass:'editor123'};
+
+/* 2. DATA ARTIKEL (10 ARTIKEL) */
+function defArticles(){
+  const a=(id,t,c,au,d,pop,content)=>({id,title:t,category:c,author:au,date:d,cover:'',popular:!!pop,content});
+  return [
+    a('a1','Mengapa Pangan Lokal adalah Masa Depan Indonesia','Pangan Lokal','Laela Amalia','2025-01-15',1,
+      '<p>Indonesia adalah negara kepulauan dengan kekayaan biodiversitas pangan yang luar biasa. Namun, paradigma pangan kita selama ini terlalu bergantung pada beras dan gandum impor. Pangan lokal, khususnya tanaman umbi, menyimpan potensi besar yang belum tergarap secara optimal.</p><p>Ubi jalar, singkong, talas, garut, gembili, dan puluhan varietas umbi lainnya tumbuh subur di berbagai kondisi tanah dan iklim di Indonesia. Tanaman ini membutuhkan input yang lebih rendah dibandingkan padi, lebih tahan terhadap kekeringan, dan memiliki nilai gizi yang setara bahkan lebih unggul dalam beberapa aspek.</p><p><strong>Mengapa pangan lokal menjadi masa depan?</strong> Pertama, ketahanan pangan. Ketika rantai pasok global terganggu — seperti yang kita lihat selama pandemi — negara dengan diversifikasi pangan lokal akan lebih tangguh. Kedua, keberlanjutan. Tanaman umbi umumnya memiliki jejak karbon yang lebih rendah dan memperbaiki kesehatan tanah. Ketiga, kedaulatan ekonomi. Mengonsumsi pangan lokal berarti uang berputar di dalam negeri, menguatkan ekonomi petani dan komunitas lokal.</p><p>Dari Kota Malang, KAVA.id hadir untuk menjadi jembatan antara potensi luar biasa pangan lokal dan kesadaran masyarakat. Melalui edukasi, inovasi, dan kolaborasi, kita bisa membangun sistem pangan yang lebih adil, berkelanjutan, dan berdaulat.</p><p>Kita tidak bisa terus bergantung pada pangan impor sambil mengabaikan kekayaan yang tumbuh di tanah kita sendiri. Sudah waktunya Indonesia bangkit sebagai negara yang berdaulat dalam pangan, dan itu dimulai dari mengenal dan menghargai apa yang kita miliki. Setiap langkah kecil yang kita ambil — memilih ubi jalar alih-alih kentang impor, mencoba resep singkong baru, atau sekadar membagikan informasi tentang umbi — adalah bagian dari gerakan besar ini.</p><p>Perubahan tidak terjadi dalam semalam. Tapi jika setiap orang mulai dari langkah kecil di dapur mereka masing-masing, dampaknya akan luar biasa. Inilah mengapa KAVA.id percaya bahwa masa depan pangan Indonesia ada di tangan kita sendiri — di ladang-ladang petani, di dapur-dapur rumah, dan di setiap keputusan belanja yang kita buat setiap hari.</p>'),
+
+    a('a2','Ubi Jalar: dari Tanah Indonesia','Umbi Nusantara','Anugrah Restu','2026-06-22',1,
+      '<p>Ubi jalar (Ipomoea batatas) adalah salah satu tanaman umbi paling penting di Indonesia. Dengan lebih dari 100 varietas yang tersebar dari Sabang hingga Merauke, ubi jalar menawarkan keragaman warna, rasa, dan nutrisi yang menakjubkan.</p><p>Varietas ubi jalar oranye kaya akan beta-karoten, prekursor vitamin A yang penting untuk kesehatan mata dan sistem imun. Ubi jalar ungu mengandung anthocyanin, antioksidan kuat yang melindungi sel dari kerusakan oksidatif. Sementara ubi jalar putih memiliki kadar karbohidrat tinggi yang menjadikannya sumber energi yang baik.</p><p>Di Indonesia, ubi jalar telah menjadi bagian dari budaya kuliner selama berabad-abad. Dari kolak ubi yang manis, keripik ubi renyah, hingga tepung ubi jalar yang digunakan dalam berbagai olahan modern. Petani ubi jalar di daerah seperti Malang, Garut, dan Timor Tengah Selatan telah mengembangkan teknik budidaya yang semakin efisien dan berkelanjutan.</p><p><strong>Masa depan ubi jalar Indonesia sangat cerah.</strong> Permintaan global terhadap ubi jalar terus meningkat, baik untuk konsumsi langsung maupun sebagai bahan baku industri. Dengan investasi pada riset, pengolahan pasca panen, dan branding yang tepat, ubi jalar bisa menjadi komoditas unggulan yang mengangkat derajat petani Indonesia di pasar internasional.</p><p>KAVA.id berkomitmen mendokumentasikan dan mempromosikan setiap varietas ubi jalar yang ada di Nusantara. Dari penelitian lapangan yang dilakukan tim kami di sekitar Malang, kami menemukan setidaknya 15 varietas lokal yang belum pernah didokumentasikan secara proper. Ini adalah harta karun yang harus kita jaga.</p>'),
+
+    a('a3','Talas: Umbi Kuno yang Kembali Mendunia','Umbi Nusantara','Nur Hidayah','2026-06-25',0,
+      '<p>Talas (Colocasia esculenta) adalah salah satu tanaman umbi tertua yang dibudidayakan manusia. Di Indonesia, talas telah menjadi bagian dari sistem pangan tradisional selama ribuan tahun, dari taro bubur di Papua hingga luntar di Jawa.</p><p>Keistimewaan talas terletak pada kandungan seratnya yang tinggi, rendah indeks glikemik, dan kaya akan vitamin dan mineral. Talas juga mengandung prebiotik alami yang mendukung kesehatan usus. Varietas talas di Indonesia sangat beragam — dari talas bogor yang berukuran besar hingga talas beneng yang cocok untuk keripik.</p><p><strong>Di level global, talas sedang mengalami renaisans.</strong> Restoran-restoran premium di Tokyo, New York, dan London mulai memasukkan talas dalam menu mereka. Permintaan talas organik dari Indonesia meningkat signifikan dalam beberapa tahun terakhir. Hal ini membuka peluang besar bagi petani talas di Nusantara.</p><p>KAVA.id melihat potensi besar talas sebagai komoditas ekspor premium. Dengan standardisasi kualitas, sertifikasi organik, dan branding yang tepat, talas Indonesia bisa bersaing di pasar global sambil meningkatkan kesejahteraan petani lokal. Tim riset kami di Malang sedang mengembangkan proses pengolahan talas yang menjaga kualitas nutrisi sekaligus memperpanjang daya simpan.</p><p>Talas bukan sekadar tanaman masa lalu. Ia adalah masa depan pangan fungsional yang sedang menunggu untuk diangkat ke permukaan. Dan Indonesia, dengan kekayaan varietasnya, berada di posisi terdepan untuk memimpin revolusi talas global ini.</p>'),
+
+    a('a4','Garut: Superfood Terlupakan yang Siap Bangkit','Umbi Nusantara','Anugrah Restu','2026-06-20',0,
+      '<p>Garut (Maranta arundinacea), atau dikenal juga sebagai arrowroot, adalah tanaman umbi yang pernah menjadi komoditas ekspor penting Indonesia pada masa kolonial. Tepung garut yang halus dan berkualitas tinggi diminati pasar Eropa sebagai bahan makanan dan obat.</p><p>Namun seiring waktu, popularitas garut meredah digantikan oleh tepung terigu dan tapioka. Padahal garut memiliki keunggulan unik: mudah dicerna, cocok untuk bayi dan orang dengan masalah pencernaan, serta mengandung resisten starch yang baik untuk kesehatan usus.</p><p><strong>Kini, dengan meningkatnya kesadaran akan makanan fungsional dan bebas gluten, garut memiliki kesempatan emas untuk bangkit kembali.</strong> Beberapa produsen kecil di Jawa Barat telah mulai mengembangkan produk berbasis tepung garut dengan kemasan modern dan branding yang menarik.</p><p>Penelitian yang dilakukan tim KAVA.id menunjukkan bahwa tepung garut memiliki potensi besar sebagai bahan baku industri makanan fungsional. Kandungan resisten starch-nya yang tinggi menjadikannya ideal untuk produk diet, makanan bayi, dan suplemen kesehatan usus. Investasi pada riset dan pengembangan garut bisa menjadi game changer bagi pangan lokal Indonesia.</p><p>Garut adalah bukti bahwa kekayaan pangan Indonesia tidak hanya terletak pada tanaman yang populer saat ini, tapi juga pada varietas yang telah terlupakan namun menyimpan potensi luar biasa. Tugas kita adalah mengingat kembali dan mengembangkannya.</p>'),
+
+    a('a5','Gembili: Harta Karun dari Dasar Tanah','Umbi Nusantara','Laela Amalia','2026-06-18',0,
+      '<p>Gembili (Dioscorea esculenta), atau yang dikenal sebagai yam kecil, adalah umbi yang hampir luput dari perhatian. Di beberapa daerah di Jawa dan Nusa Tenggara, gembili masih dimasak secara tradisional — direbus atau dibakar — dan dinikmati sebagai camilan.</p><p><strong>Meskipun ukurannya kecil, gembili mengandung nutrisi yang impresif.</strong> Kandungan diosgenin dalam gembili menarik perhatian dunia medis sebagai potensi bahan baku obat. Selain itu, gembili memiliki rasa yang manis alami dan tekstur yang lembut saat dimasak — menjadikannya bahan makanan yang sangat versatile.</p><p>Pelestarian gembili penting karena tanaman ini termasuk dalam kelompok Dioscorea yang banyak mengalami erosi genetik. Banyak varietas gembili yang sudah tidak ditemui lagi di pasar tradisional. KAVA.id berkomitmen mendokumentasikan varietas gembili yang masih tersisa dan mendukung upaya budidaya berkelanjutan.</p><p>Dari hasil survei lapangan tim kami, gembili masih dapat ditemukan di beberapa daerah tertentu di Jawa Timur dan Nusa Tenggara Timur. Petani-petani tua yang masih membudidayakan gembili menyimpan pengetahuan berharga tentang teknik tanam dan pengolahan yang perlu didokumentasikan sebelum hilang ditelan waktu.</p><p>Gembili mengajarkan kita sebuah pelajaran penting: tidak semua kekayaan itu besar dan mencolok. Kadang, harta karun terbesar justru bersembunyi di tempat yang paling tidak kita duga — di dasar tanah, dalam ukuran yang kecil, dan dalam ketenaran yang hampir tidak ada.</p>'),
+
+    a('a6','Suweg: Umbi Pengobatan Tradisional Nusantara','Umbi Nusantara','Anugrah Restu','2026-06-28',0,
+      '<p>Suweg (Amorphophallus paeoniifolius) mungkin terdengar asing di telinga kebanyakan orang, namun tanaman ini memiliki sejarah panjang dalam pengobatan tradisional Indonesia. Dikenal juga sebagai iles-iles atau porang, suweg telah digunakan oleh nenek moyang kita untuk berbagai keperluan kesehatan.</p><p><strong>Umbi suweg mengandung glukomanan, serat larut yang sangat bermanfaat</strong> untuk menurunkan kolesterol, mengontrol gula darah, dan mendukung program diet. Kini, glukomanan dari suweg (porang) menjadi komoditas ekspor yang bernilai tinggi, terutama ke Jepang dan Korea Selatan.</p><p>Tantangan utama suweg adalah kandungan kalsium oksalatnya yang bisa menyebabkan gatal jika tidak diolah dengan benar. Namun dengan teknik pengolahan yang tepat — yang sebenarnya sudah dikuasai oleh petani tradisional selama berabad-abad — suweg bisa diubah menjadi produk bernilai ekonomi tinggi.</p><p>Di sekitar Malang dan daerah pegunungan Jawa Timur, suweg atau porang tumbuh liar di banyak tempat. Belakangan ini, banyak petani yang mulai membudidayakan porang secara intentional setelah harga jual glukomanan melonjak drastis di pasar internasional. Ini adalah contoh nyata bagaimana umbi yang dulu dianggap gulma bisa berubah menjadi sumber penghasilan yang menguntungkan.</p><p>KAVA.id secara aktif mendokumentasikan praktik terbaik budidaya porang dan menghubungkan petani lokal dengan pembeli ekspor. Kami percaya bahwa suweg adalah contoh sempurna bagaimana pengetahuan tradisional dan permintaan pasar modern bisa bertemu untuk menciptakan dampak positif bagi petani Indonesia.</p>'),
+
+    a('a7','Bengkoang: Umbi Segar untuk Kesehatan','Kesehatan','Nur Hidayah','2026-06-25',0,
+      '<p>Bengkoang (Pachyrhizus erosus) sering dianggap sebagai buah, padahal secara botani ia termasuk umbi. Dikenal karena rasanya yang segar dan renyah, bengkoang menjadi favorit sebagai bahan rujak, es cincau, dan masker wajah tradisional yang sudah digunakan sejak zaman dahulu.</p><p><strong>Dari segi nutrisi, bengkoang rendah kalori namun kaya akan vitamin C, serat, dan air.</strong> Kandungan inulin dalam bengkoang mendukung pertumbuhan bakteri baik di usus. Sifatnya yang dingin secara tradisional Tiongkok menjadikan bengkoang ideal untuk dikonsumsi saat cuaca panas — sesuai dengan iklim tropis Indonesia.</p><p>Bengkoang juga mulai diolah menjadi produk kecantikan modern — dari toner, serum, hingga sheet mask. Industri kecantikan lokal yang memanfaatkan bengkoang menunjukkan bagaimana umbi tradisional bisa bertransformasi menjadi produk bernilai tinggi yang diminati pasar modern.</p><p>Tim KAVA.id telah bekerja sama dengan beberapa produsen kecantikan lokal di Malang untuk mengembangkan produk berbasis bengkoang yang berkualitas premium. Proses ekstraksi inulin dari bengkoang yang kami kembangkan bersama tim riset dari universitas lokal menunjukkan hasil yang sangat menjanjikan.</p><p>Bengkoang mengajarkan kita bahwa kecantikan dan kesehatan tidak selalu harus mahal atau datang dari bahan kimia sintetis. Alam Indonesia, termasuk umbi-umbian sederhana seperti bengkoang, sudah menyediakan apa yang kita butuhkan. Kita hanya perlu belajar mengenal dan mengolahnya dengan cara yang tepat.</p>'),
+
+    a('a8','Umbi dalam Cerita Rakyat Nusantara','Budaya','Laela Amalia','2024-06-22',0,
+      '<p>Tanaman umbi bukan hanya soal pangan — ia juga menyimpan cerita. Di berbagai penjuru Nusantara, umbi hadir dalam mitos, legenda, dan tradisi lisan yang diwariskan turun-temurun dari generasi ke generasi sebagai bagian dari identitas budaya.</p><p><strong>Di Papua, ubi dan talas menjadi simbol kemakmuran dalam upacara adat.</strong> Dalam tradisi Bakar Batu, berbagai jenis umbi dimasak bersama di dalam lubang tanah yang dipanaskan dengan batu — sebuah ritual yang mempersatukan komunitas dan memperkuat tali silaturahmi antar warga.</p><p>Di Jawa, singkong dikenal dalam cerita rakyat sebagai makanan yang menyelamatkan orang dari kelaparan pada masa penjajahan. Di Maluku, keladi (sejenis talas) memiliki nilai adat tinggi dan digunakan dalam upacara penyambutan tamu sebagai tanda penghormatan. Di Sumba, ubi jalar menjadi bagian dari ritual keagamaan lokal yang sakral.</p><p>Cerita-cerita ini menunjukkan bahwa umbi bukan sekadar karbohidrat — ia adalah bagian dari identitas budaya bangsa Indonesia. Setiap varietas umbi membawa cerita unik tentang komunitas yang membudidayakannya, tentang bagaimana nenek moyang kita memahami alam dan memanfaatkannya secara bijaksana.</p><p>KAVA.id berkomitmen tidak hanya mendokumentasikan aspek nutrisi dan ekonomi dari umbi, tapi juga aspek budaya yang tak kalah pentingnya. Karena ketika kita kehilangan cerita-cerita ini, kita kehilangan bagian dari jati diri kita sebagai bangsa. Pelestarian umbi adalah juga pelestarian budaya.</p>'),
+
+    a('a9','Resep Puding Ubi Ungu Premium','Resep','Nur Hidayah','2026-06-26',0,
+      '<p>Puding ubi ungu bukan sekadar dessert — ini adalah karya seni kuliner yang memadukan kelembutan tekstur, keindahan warna alami, dan kekayaan nutrisi dalam satu sajian yang memukau. Resep ini dikembangkan oleh tim KAVA.id di dapur uji kami di Malang.</p><p><strong>Bahan-bahan yang diperlukan:</strong> 500 gram ubi ungu, 400 ml santan kental, 100 gram gula pasir, 2 sdt agar-agar bubuk plain, setengah sendok teh garam, 200 ml air, dan susu kental manis secukupnya untuk saus. Pastikan menggunakan ubi ungu segar untuk mendapatkan warna alami yang maximal.</p><p><strong>Langkah pembuatan:</strong> Kukus ubi ungu hingga empuk sempurna — tes dengan menusuk dengan garpu, jika mudah tembus berarti sudah siap. Haluskan ubi kukus menggunakan blender atau garpu hingga benar-benar lembut tanpa gumpalan. Campurkan ubi halus dengan santan, gula pasir, garam, dan agar-agar bubuk di dalam panci.</p><p>Masak campuran dengan api sedang sambil terus diaduk menggunakan spatula kayu. Pastikan tidak ada gumpalan dan adonan benar-benar mengental serta mendidih. Tuang ke cetakan yang sudah dibasahi air dingin agar puding mudah dilepas saat disajikan. Biarkan dingin pada suhu ruang, lalu simpan di kulkas minimal 2 jam.</p><p><strong>Untuk saus:</strong> Campurkan susu kental manis dengan sedikit air dan esens vanili. Aduk rata. Siram di atas puding saat disajikan. Untuk tampilan premium yang layak foto, tambahkan potongan buah segar seperti stroberi, blueberry, atau kiwi, serta daun mint segar sebagai garnish.</p><p>Tips dari dapur KAVA.id: warna ungu alami dari ubi akan menciptakan visual yang sangat memukau tanpa perlu pewarna buatan sama sekali. Ini adalah bukti bahwa makanan sehat dan indah itu bisa berjalan beriringan.</p>'),
+
+    a('a10','Keripik Talas Rasa Daun Jeruk: Resep Warisan Nenek','Resep','Laela Amalia','2026-06-27',0,
+      '<p>Resep keripik talas ini diwariskan dari nenek saya yang berasal dari daerah Malang. Teksturnya renyah tahan lama, rasanya gurih dengan aroma daun jeruk purut yang harum — sangat berbeda dari keripik talas biasa yang dijual di pasaran. Ini adalah resep yang telah melewati tiga generasi.</p><p><strong>Bahan-bahan:</strong> 1 kg talas segar ukuran sedang, minyak goreng secukupnya, 3 lembar daun jeruk purut segar (iris halus), 1 sendok teh garam, setengah sendok teh ketumbar bubuk, dan seperempat sendok teh bawang putih bubuk. Gunakan talas yang masih segar dan tidak berlubang untuk hasil terbaik.</p><p><strong>Langkah pertama — persiapan:</strong> Kupas talas dan iris tipis dengan ketebalan sekitar 2 milimeter menggunakan pisau tajam atau slicer. Konsistensi ketebalan sangat penting agar hasil gorengan merata. Rendam irisan talas dalam air garam selama 30 menit untuk menghilangkan lendir yang bisa membuat keripik tidak renyah.</p><p><strong>Langkah kedua — penggorengan:</strong> Tiriskan irisan talas dan keringkan dengan kain bersih atau tisu dapur. Pastikan talas benar-benar kering sebelum digoreng. Panaskan minyak goreng dengan api sedang — jangan terlalu panas agar talas matang sempurna tanpa gosong. Goreng hingga benar-benar renyah dan sedikit kecoklatan. Angkat dan tiriskan.</p><p><strong>Langkah ketiga — pembumbuan:</strong> Saat keripik masih panas, segera taburi campuran bumbu kering (garam, ketumbar, bawang putih bubuk) dan irisan daun jeruk purut. Aduk rata agar bumbu merata ke semua keripik. Keberadaan daun jeruk purut inilah yang menjadi rahasia utama kelezatan resep ini.</p><p>Kunci keripik talas yang sempurna ada tiga: ketebalan iris yang merata, pengeringan yang sempurna sebelum digoreng, dan pembumbuan saat masih panas. Simpan dalam wadah kedap udara untuk menjaga kerenyahan hingga 2 minggu. Resep ini telah menjadi favorit keluarga kami dan sekarang kami bagikan kepada dunia melalui KAVA.id.</p>')
+  ];
+}
+
+/* 3. DATA AKTIVITAS (1 AKTIVITAS) */
+function defActivities(){
+  const a=(id,t,l,d,desc)=>({id,title:t,location:l,date:d,desc,photo:''});
+  return [
+    a('x1','Pembuatan Produk Olahan Umbi-umbian','Malang, Jawa Timur','2026-06-18','Pelatihan membuat olahan modern berbasis umbi-umbian agar memiliki nilai ekonomi tinggi dan bertujuan memanfaatkan tanaman pangan lokal.')
+  ];
+}
+
+/* 4. STATE */
+let S={page:'beranda',articles:[],activities:[],gallery:[],imgs:{},dark:false,user:null,cmts:{},about:'',artFilter:'Semua',artSearch:'',artPage:1,viewArt:null};
+
+/* 5. LOCAL STORAGE */
+function load(){try{S.articles=JSON.parse(localStorage.getItem(SK.art))||defArticles();S.activities=JSON.parse(localStorage.getItem(SK.act))||defActivities();S.gallery=JSON.parse(localStorage.getItem(SK.gal))||[];S.imgs=JSON.parse(localStorage.getItem(SK.img))||{};S.dark=localStorage.getItem(SK.dark)==='true';S.user=JSON.parse(localStorage.getItem(SK.user))||null;S.cmts=JSON.parse(localStorage.getItem(SK.cmt))||{};S.about=localStorage.getItem(SK.about)||'';}catch(e){S.articles=defArticles();S.activities=defActivities();}}
+function save(k,v){try{localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v));}catch(e){}}
+function saveArt(){save(SK.art,S.articles);}function saveAct(){save(SK.act,S.activities);}function saveGal(){save(SK.gal,S.gallery);}function saveImgs(){save(SK.img,S.imgs);}function saveCmt(){save(SK.cmt,S.cmts);}
+
+/* 6. UTILITAS */
+function uid(){return 'id_'+Date.now()+'_'+Math.random().toString(36).substr(2,5);}
+function fmtDate(d){const m=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];const x=new Date(d);return x.getDate()+' '+m[x.getMonth()]+' '+x.getFullYear();}
+function exc(t,n){const p=t.replace(/<[^>]*>/g,'');return p.length>n?p.substring(0,n)+'...':p;}
+function badgeCls(c){const m={'Pangan Lokal':'b-olive','Umbi Nusantara':'b-earth','Budaya':'b-sage','Regenerative Culture':'b-sage','Pertanian':'b-olive','Petani':'b-earth','Inovasi':'b-olive','Resep':'b-earth','Teknologi':'b-sage','Kesehatan':'b-olive'};return m[c]||'b-olive';}
+function toast(msg,ico='fa-check-circle',col='var(--olive)'){const c=document.getElementById('toasts'),t=document.createElement('div');t.className='toast';t.innerHTML=`<i class="fa-solid ${ico}" style="color:${col}"></i>${msg}`;c.appendChild(t);setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),300);},3000);}
+
+/* 7. DARK MODE */
+function toggleDark(){S.dark=!S.dark;document.documentElement.classList.toggle('dark',S.dark);save(SK.dark,S.dark);document.getElementById('dark-ico').className=S.dark?'fa-solid fa-sun text-sm':'fa-solid fa-moon text-sm';}
+function initDark(){document.documentElement.classList.toggle('dark',S.dark);document.getElementById('dark-ico').className=S.dark?'fa-solid fa-sun text-sm':'fa-solid fa-moon text-sm';}
+
+/* 8. MOBILE MENU */
+function toggleMob(){document.getElementById('mob-menu').classList.toggle('open');}
+
+/* 9. ROUTING */
+function go(p){S.page=p;S.viewArt=null;S.artPage=1;document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));const tgt=document.getElementById('pg-'+p);if(tgt)requestAnimationFrame(()=>tgt.classList.add('active'));document.querySelectorAll('.nav-lnk').forEach(l=>l.classList.toggle('on',l.dataset.p===p));switch(p){case'beranda':renderHome();break;case'tentang':renderTentang();break;case'bertumbuh':renderBertumbuh();break;case'aktivitas':renderAktivitas();break;case'galeri':renderGaleri();break;case'dashboard':renderDash();break;}window.scrollTo({top:0,behavior:'smooth'});setTimeout(initRV,80);}
+
+/* 10. GAMBAR */
+function trigImg(k){const el=document.getElementById('up-'+k);if(el)el.click();}
+function upImg(e,k){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=function(ev){S.imgs[k]=ev.target.result;saveImgs();applyImg(k,ev.target.result);toast('Gambar berhasil diperbarui');};r.readAsDataURL(f);}
+function applyImg(k,src){const img=document.getElementById(k+'-img'),ph=document.getElementById(k+'-ph');if(img&&ph){img.src=src;img.classList.remove('hidden');ph.classList.add('hidden');}}
+function loadImgs(){Object.keys(S.imgs).forEach(k=>applyImg(k,S.imgs[k]));}
+
+/* 11. RENDER: BERANDA */
+function renderHome(){const la=[...S.articles].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,3);document.getElementById('home-art').innerHTML=la.map(a=>artCard(a)).join('');const lc=[...S.activities].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,2);document.getElementById('home-act').innerHTML=lc.map(a=>actCard(a)).join('');setTimeout(initRV,80);}
+
+/* 12. KARTU */
+function artCard(a){const hc=a.cover&&a.cover.length>10;return `<article class="card cursor-pointer" onclick="viewArt('${a.id}')"><div class="img-wrap aspect-[16/10]">${hc?`<img src="${a.cover}" alt="${a.title}">`:'<div class="img-ph"><i class="fa-solid fa-newspaper"></i><span>Belum ada cover</span></div>'}</div><div class="p-5"><span class="badge ${badgeCls(a.category)} mb-2.5">${a.category}</span><h3 class="font-heading font-semibold text-lg mb-2 leading-snug">${a.title}</h3><p class="text-xs leading-relaxed mb-3" style="color:var(--text3)">${exc(a.content,90)}</p><div class="flex items-center justify-between text-xs" style="color:var(--text3)"><span>${a.author}</span><span>${fmtDate(a.date)}</span></div></div></article>`;}
+function actCard(a){const hp=a.photo&&a.photo.length>10;return `<div class="card cursor-pointer" onclick="viewAct('${a.id}')"><div class="img-wrap aspect-[16/10]">${hp?`<img src="${a.photo}" alt="${a.title}">`:'<div class="img-ph"><i class="fa-solid fa-calendar-check"></i><span>Belum ada foto</span></div>'}</div><div class="p-5"><h3 class="font-heading font-semibold text-lg mb-2">${a.title}</h3><p class="text-xs leading-relaxed mb-3" style="color:var(--text3)">${exc(a.desc,80)}</p><div class="flex items-center gap-3 text-xs" style="color:var(--text3)"><span><i class="fa-solid fa-map-marker-alt mr-1" style="color:var(--earth)"></i>${a.location}</span><span><i class="fa-regular fa-calendar mr-1" style="color:var(--olive)"></i>${fmtDate(a.date)}</span></div></div></div>`;}
+
+/* 13. RENDER: TENTANG */
+function renderTentang(){if(S.about)document.getElementById('about-text').innerHTML=S.about.replace(/\n/g,'<br>');const g=document.getElementById('team-grid');g.innerHTML=TEAM.map((m,i)=>{const hi=S.imgs[m.key];return `<div class="text-center rv rv-d${i+1}"><div class="img-wrap aspect-square w-28 h-28 mx-auto mb-3 rounded-2xl" id="${m.key}-wrap">${hi?`<img id="${m.key}-img" src="${hi}" alt="${m.name}">`:`<div class="img-ph" id="${m.key}-ph"><i class="fa-solid fa-user"></i><span>Foto</span></div>`}<div class="img-ov" onclick="event.stopPropagation();trigImg('${m.key}')"><span><i class="fa-solid fa-camera mr-1"></i>Ganti</span></div><input type="file" id="up-${m.key}" accept="image/*" class="hidden" onchange="upImg(event,'${m.key}')"></div><h4 class="font-semibold text-sm">${m.name}</h4><p class="text-xs mt-0.5" style="color:var(--text3)">${m.role}</p></div>`;}).join('');setTimeout(initRV,80);}
+
+/* 14. RENDER: BERTUMBUH */
+function renderBertumbuh(){renderChips();renderPop();renderArtGrid();}
+function renderChips(){document.getElementById('cat-chips').innerHTML=['Semua',...CATS].map(x=>`<button class="chip ${S.artFilter===x?'on':''}" onclick="setFilter('${x}')">${x}</button>`).join('');}
+function setFilter(f){S.artFilter=f;S.artPage=1;renderChips();renderArtGrid();}
+function filterArt(){S.artSearch=document.getElementById('art-search').value.toLowerCase();S.artPage=1;renderArtGrid();}
+function getFiltered(){let f=[...S.articles];if(S.artFilter!=='Semua')f=f.filter(a=>a.category===S.artFilter);if(S.artSearch)f=f.filter(a=>a.title.toLowerCase().includes(S.artSearch)||a.content.toLowerCase().includes(S.artSearch)||a.author.toLowerCase().includes(S.artSearch));return f.sort((a,b)=>new Date(b.date)-new Date(a.date));}
+function renderPop(){const c=document.getElementById('pop-art'),sec=document.getElementById('pop-sec');const pop=S.articles.filter(a=>a.popular).slice(0,2);if(!pop.length){sec.classList.add('hidden');return;}sec.classList.remove('hidden');c.innerHTML=pop.map(a=>{const hc=a.cover&&a.cover.length>10;return `<div class="flex gap-4 p-4 rounded-xl cursor-pointer transition-all hover:shadow-lg" style="background:var(--card);border:1px solid var(--border)" onclick="viewArt('${a.id}')"><div class="img-wrap w-24 h-24 flex-shrink-0 rounded-lg">${hc?`<img src="${a.cover}" alt="${a.title}">`:'<div class="img-ph"><i class="fa-solid fa-fire" style="color:var(--earth)"></i></div>'}</div><div class="flex flex-col justify-center"><span class="badge ${badgeCls(a.category)} mb-1.5 w-fit">${a.category}</span><h4 class="font-heading font-semibold text-sm mb-1 leading-snug">${a.title}</h4><p class="text-xs" style="color:var(--text3)">${a.author} &middot; ${fmtDate(a.date)}</p></div></div>`;}).join('');}
+function renderArtGrid(){const c=document.getElementById('art-grid'),pg=document.getElementById('art-pg');const f=getFiltered(),tp=Math.ceil(f.length/PER_PAGE),st=(S.artPage-1)*PER_PAGE;const pa=f.slice(st,st+PER_PAGE);if(!pa.length){c.innerHTML=`<div class="col-span-full text-center py-14"><p class="text-sm" style="color:var(--text3)">Tidak ada artikel ditemukan.</p></div>`;pg.innerHTML='';return;}c.innerHTML=pa.map(a=>artCard(a)).join('');if(tp<=1){pg.innerHTML='';}else{let h=`<button class="pg-btn" onclick="artPG(${Math.max(1,S.artPage-1)})" ${S.artPage===1?'disabled style="opacity:.4;cursor:default"':''}><i class="fa-solid fa-chevron-left text-xs"></i></button>`;for(let i=1;i<=tp;i++)h+=`<button class="pg-btn ${i===S.artPage?'on':''}" onclick="artPG(${i})">${i}</button>`;h+=`<button class="pg-btn" onclick="artPG(${Math.min(tp,S.artPage+1)})" ${S.artPage===tp?'disabled style="opacity:.4;cursor:default"':''}><i class="fa-solid fa-chevron-right text-xs"></i></button>`;pg.innerHTML=h;}setTimeout(initRV,80);}
+function artPG(p){S.artPage=p;renderArtGrid();document.getElementById('art-grid').scrollIntoView({behavior:'smooth',block:'start'});}
+
+/* DETAIL ARTIKEL */
+function viewArt(id){const a=S.articles.find(x=>x.id===id);if(!a)return;S.viewArt=id;document.getElementById('pop-sec').classList.add('hidden');document.getElementById('art-grid').classList.add('hidden');document.getElementById('art-pg').classList.add('hidden');const d=document.getElementById('art-detail');d.classList.remove('hidden');const hc=a.cover&&a.cover.length>10,cmts=S.cmts[id]||[];const rel=S.articles.filter(x=>x.id!==id&&x.category===a.category).slice(0,3);const isEd=S.user&&S.user.role==='editor';d.innerHTML=`<button onclick="closeArtDet()" class="flex items-center gap-2 text-sm mb-7 transition-colors hover:underline" style="color:var(--olive)"><i class="fa-solid fa-arrow-left text-xs"></i> Kembali</button>${hc?`<div class="img-wrap aspect-[16/9] mb-7 rounded-2xl"><img src="${a.cover}" alt="${a.title}"></div>`:''}<span class="badge ${badgeCls(a.category)} mb-3">${a.category}</span><h1 class="font-heading font-bold text-3xl md:text-4xl mb-4 leading-tight">${a.title}</h1><div class="flex items-center gap-4 mb-7 text-sm" style="color:var(--text3)"><span><i class="fa-regular fa-user mr-1"></i>${a.author}</span><span><i class="fa-regular fa-calendar mr-1"></i>${fmtDate(a.date)}</span></div><div class="prose text-sm leading-[1.85] mb-10" style="color:var(--text2)">${a.content}</div>${isEd?`<div class="flex gap-2 mb-10 pb-7" style="border-bottom:1px solid var(--border)"><button class="btn btn-e btn-sm" onclick="editArt('${a.id}')"><i class="fa-solid fa-pen mr-1"></i>Edit</button><button class="btn btn-d btn-sm" onclick="delArt('${a.id}')"><i class="fa-solid fa-trash mr-1"></i>Hapus</button></div>`:''}<div class="mb-10"><h3 class="font-heading font-semibold text-xl mb-5">Komentar (${cmts.length})</h3><form onsubmit="subCmt(event,'${a.id}')" class="flex flex-col sm:flex-row gap-2 mb-5"><input type="text" id="cmt-name" class="fi" style="max-width:180px" placeholder="Nama" required><input type="text" id="cmt-text" class="fi" placeholder="Tulis komentar..." required><button type="submit" class="btn btn-p btn-sm flex-shrink-0">Kirim</button></form>${cmts.length?cmts.map(c=>`<div class="cmt"><div class="flex items-center gap-2 mb-1"><span class="text-sm font-semibold">${c.name}</span><span class="text-xs" style="color:var(--text3)">${fmtDate(c.date)}</span></div><p class="text-sm" style="color:var(--text2)">${c.text}</p></div>`).join(''):'<p class="text-sm" style="color:var(--text3)">Belum ada komentar.</p>'}</div>${rel.length?`<div><h3 class="font-heading font-semibold text-xl mb-5">Artikel Terkait</h3><div class="grid md:grid-cols-3 gap-5">${rel.map(x=>artCard(x)).join('')}</div></div>`:''}`;window.scrollTo({top:0,behavior:'smooth'});}
+function closeArtDet(){S.viewArt=null;document.getElementById('pop-sec').classList.remove('hidden');document.getElementById('art-grid').classList.remove('hidden');document.getElementById('art-pg').classList.remove('hidden');document.getElementById('art-detail').classList.add('hidden');}
+function subCmt(e,id){e.preventDefault();const n=document.getElementById('cmt-name').value.trim(),t=document.getElementById('cmt-text').value.trim();if(!n||!t)return;if(!S.cmts[id])S.cmts[id]=[];S.cmts[id].push({name:n,text:t,date:new Date().toISOString().split('T')[0]});saveCmt();toast('Komentar ditambahkan');viewArt(id);}
+
+/* 15. MODAL ARTIKEL CRUD */
+let tmpCover='';
+function pvArtCover(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=function(ev){tmpCover=ev.target.result;const pv=document.getElementById('art-cover-pv'),ph=document.getElementById('art-cover-ph');pv.src=tmpCover;pv.classList.remove('hidden');ph.classList.add('hidden');};r.readAsDataURL(f);}
+function openArtModal(eid){document.getElementById('art-eid').value='';document.getElementById('art-title').value='';document.getElementById('art-cat').value='';document.getElementById('art-author').value='';document.getElementById('art-date').value=new Date().toISOString().split('T')[0];document.getElementById('art-content').value='';tmpCover='';document.getElementById('art-cover-pv').classList.add('hidden');document.getElementById('art-cover-ph').classList.remove('hidden');document.getElementById('art-m-title').textContent='Tambah Artikel';if(eid){const a=S.articles.find(x=>x.id===eid);if(a){document.getElementById('art-m-title').textContent='Edit Artikel';document.getElementById('art-eid').value=a.id;document.getElementById('art-title').value=a.title;document.getElementById('art-cat').value=a.category;document.getElementById('art-author').value=a.author;document.getElementById('art-date').value=a.date;document.getElementById('art-content').value=a.content;if(a.cover){tmpCover=a.cover;document.getElementById('art-cover-pv').src=a.cover;document.getElementById('art-cover-pv').classList.remove('hidden');document.getElementById('art-cover-ph').classList.add('hidden');}}}document.getElementById('art-modal').classList.add('open');}
+function subArt(e){e.preventDefault();const eid=document.getElementById('art-eid').value;const d={title:document.getElementById('art-title').value.trim(),category:document.getElementById('art-cat').value,author:document.getElementById('art-author').value.trim(),date:document.getElementById('art-date').value,content:document.getElementById('art-content').value.trim(),cover:tmpCover,popular:false};if(eid){const i=S.articles.findIndex(x=>x.id===eid);if(i!==-1){d.id=eid;d.popular=S.articles[i].popular;S.articles[i]=d;toast('Artikel diperbarui');}}else{d.id=uid();S.articles.unshift(d);toast('Artikel ditambahkan');}saveArt();closeModal('art-modal');renderBertumbuh();if(S.viewArt)viewArt(S.viewArt);if(S.page==='dashboard')renderDashArt();}
+function editArt(id){openArtModal(id);}
+function delArt(id){if(!confirm('Hapus artikel ini?'))return;S.articles=S.articles.filter(a=>a.id!==id);saveArt();toast('Artikel dihapus','fa-trash','var(--danger)');closeArtDet();renderBertumbuh();if(S.page==='dashboard')renderDashArt();}
+
+/* 16. RENDER: AKTIVITAS */
+function renderAktivitas(){const c=document.getElementById('act-grid');const sorted=[...S.activities].sort((a,b)=>new Date(b.date)-new Date(a.date));const isEd=S.user&&S.user.role==='editor';c.innerHTML=sorted.map(a=>{const hp=a.photo&&a.photo.length>10;return `<div class="card cursor-pointer" onclick="viewAct('${a.id}')"><div class="img-wrap aspect-[16/10]">${hp?`<img src="${a.photo}" alt="${a.title}">`:'<div class="img-ph"><i class="fa-solid fa-calendar-check"></i><span>Belum ada foto</span></div>'}</div><div class="p-5"><h3 class="font-heading font-semibold text-lg mb-2">${a.title}</h3><p class="text-xs leading-relaxed mb-3" style="color:var(--text3)">${exc(a.desc,100)}</p><div class="flex items-center gap-3 text-xs mb-3" style="color:var(--text3)"><span><i class="fa-solid fa-map-marker-alt mr-1" style="color:var(--earth)"></i>${a.location}</span><span><i class="fa-regular fa-calendar mr-1" style="color:var(--olive)"></i>${fmtDate(a.date)}</span></div>${isEd?`<div class="flex gap-2"><button class="btn btn-e btn-sm" onclick="event.stopPropagation();editAct('${a.id}')"><i class="fa-solid fa-pen mr-1"></i>Edit</button><button class="btn btn-d btn-sm" onclick="event.stopPropagation();delAct('${a.id}')"><i class="fa-solid fa-trash mr-1"></i>Hapus</button></div>`:''}</div></div>`;}).join('');setTimeout(initRV,80);}
+function viewAct(id){const a=S.activities.find(x=>x.id===id);if(!a)return;const hp=a.photo&&a.photo.length>10,isEd=S.user&&S.user.role==='editor';document.getElementById('ad-title').textContent=a.title;document.getElementById('ad-body').innerHTML=`${hp?`<div class="img-wrap aspect-video rounded-xl mb-5"><img src="${a.photo}" alt="${a.title}"></div>`:''}<div class="flex items-center gap-3 text-sm mb-4" style="color:var(--text3)"><span><i class="fa-solid fa-map-marker-alt mr-1" style="color:var(--earth)"></i>${a.location}</span><span><i class="fa-regular fa-calendar mr-1" style="color:var(--olive)"></i>${fmtDate(a.date)}</span></div><p class="text-sm leading-relaxed mb-5" style="color:var(--text2)">${a.desc}</p>${isEd?`<div class="flex gap-2"><button class="btn btn-e btn-sm" onclick="closeModal('act-detail-modal');editAct('${a.id}')"><i class="fa-solid fa-pen mr-1"></i>Edit</button><button class="btn btn-d btn-sm" onclick="closeModal('act-detail-modal');delAct('${a.id}')"><i class="fa-solid fa-trash mr-1"></i>Hapus</button></div>`:''}`;document.getElementById('act-detail-modal').classList.add('open');}
+
+/* 17. MODAL AKTIVITAS CRUD */
+let tmpPhoto='';
+function pvActPhoto(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=function(ev){tmpPhoto=ev.target.result;const pv=document.getElementById('act-photo-pv'),ph=document.getElementById('act-photo-ph');pv.src=tmpPhoto;pv.classList.remove('hidden');ph.classList.add('hidden');};r.readAsDataURL(f);}
+function openActModal(eid){document.getElementById('act-eid').value='';document.getElementById('act-title').value='';document.getElementById('act-loc').value='';document.getElementById('act-date').value=new Date().toISOString().split('T')[0];document.getElementById('act-desc').value='';tmpPhoto='';document.getElementById('act-photo-pv').classList.add('hidden');document.getElementById('act-photo-ph').classList.remove('hidden');document.getElementById('act-m-title').textContent='Tambah Aktivitas';if(eid){const a=S.activities.find(x=>x.id===eid);if(a){document.getElementById('act-m-title').textContent='Edit Aktivitas';document.getElementById('act-eid').value=a.id;document.getElementById('act-title').value=a.title;document.getElementById('act-loc').value=a.location;document.getElementById('act-date').value=a.date;document.getElementById('act-desc').value=a.desc;if(a.photo){tmpPhoto=a.photo;document.getElementById('act-photo-pv').src=a.photo;document.getElementById('act-photo-pv').classList.remove('hidden');document.getElementById('act-photo-ph').classList.add('hidden');}}}document.getElementById('act-modal').classList.add('open');}
+function subAct(e){e.preventDefault();const eid=document.getElementById('act-eid').value;const d={title:document.getElementById('act-title').value.trim(),location:document.getElementById('act-loc').value.trim(),date:document.getElementById('act-date').value,desc:document.getElementById('act-desc').value.trim(),photo:tmpPhoto};if(eid){const i=S.activities.findIndex(x=>x.id===eid);if(i!==-1){d.id=eid;S.activities[i]=d;toast('Aktivitas diperbarui');}}else{d.id=uid();S.activities.unshift(d);toast('Aktivitas ditambahkan');}saveAct();closeModal('act-modal');renderAktivitas();renderHome();if(S.page==='dashboard')renderDashAct();}
+function editAct(id){openActModal(id);}
+function delAct(id){if(!confirm('Hapus aktivitas ini?'))return;S.activities=S.activities.filter(a=>a.id!==id);saveAct();toast('Aktivitas dihapus','fa-trash','var(--danger)');renderAktivitas();renderHome();if(S.page==='dashboard')renderDashAct();}
+
+/* 18. GALERI */
+function renderGaleri(){const c=document.getElementById('gal-grid');if(!S.gallery.length){c.innerHTML=`<div class="text-center py-16 col-span-full"><i class="fa-solid fa-images text-4xl mb-3" style="color:var(--text3);opacity:.3"></i><p class="text-sm" style="color:var(--text3)">Belum ada foto. Klik "Tambah Foto" untuk memulai.</p></div>`;return;}c.innerHTML=S.gallery.map(g=>`<div id="gal-${g.id}"><div class="img-wrap cursor-pointer" onclick="openLB('${g.id}')"><img src="${g.src}" alt="Galeri"></div><button onclick="delGal('${g.id}')" class="absolute top-2 right-2 z-10 w-7 h-7 rounded-full flex items-center justify-center text-white text-xs transition-all hover:scale-110" style="background:rgba(0,0,0,.5);backdrop-filter:blur(4px)" aria-label="Hapus"><i class="fa-solid fa-xmark"></i></button></div>`).join('');}
+function upGal(e){const fs=Array.from(e.target.files);if(!fs.length)return;let n=0;fs.forEach(f=>{const r=new FileReader();r.onload=function(ev){S.gallery.push({id:uid(),src:ev.target.result});n++;if(n===fs.length){saveGal();renderGaleri();if(S.page==='dashboard')renderDashGal();toast(fs.length+' foto ditambahkan');}};r.readAsDataURL(f);});e.target.value='';}
+function delGal(id){S.gallery=S.gallery.filter(g=>g.id!==id);saveGal();toast('Foto dihapus','fa-trash','var(--danger)');renderGaleri();if(S.page==='dashboard')renderDashGal();}
+
+/* 19. LIGHTBOX */
+function openLB(id){const g=S.gallery.find(x=>x.id===id);if(!g)return;document.getElementById('lb-img').src=g.src;document.getElementById('lb').classList.add('open');document.body.style.overflow='hidden';}
+function closeLB(){document.getElementById('lb').classList.remove('open');document.body.style.overflow='';}
+
+/* 20. KONTAK */
+function subContact(e){e.preventDefault();const n=document.getElementById('c-name').value.trim(),em=document.getElementById('c-email').value.trim(),s=document.getElementById('c-subj').value.trim(),m=document.getElementById('c-msg').value.trim();if(!n||!em||!s||!m){toast('Lengkapi semua field','fa-exclamation-circle','var(--danger)');return;}toast('Pesan berhasil dikirim! Kami akan merespons segera.');e.target.reset();}
+function ctaSub(){const em=document.getElementById('cta-email').value.trim();if(!em||!em.includes('@')){toast('Masukkan email valid','fa-exclamation-circle','var(--danger)');return;}toast('Terima kasih telah bergabung!');document.getElementById('cta-email').value='';}
+
+/* 21. LOGIN */
+function openLogin(){document.getElementById('l-email').value='';document.getElementById('l-pass').value='';document.getElementById('login-modal').classList.add('open');}
+function doLogin(e){e.preventDefault();const em=document.getElementById('l-email').value.trim(),pw=document.getElementById('l-pass').value;if(em===BCRED.email&&pw===BCRED.pass){S.user={email:em,role:'editor'};save(SK.user,S.user);closeModal('login-modal');toast('Selamat datang, Editor!');updateAuthUI();}else{toast('Email atau password salah','fa-exclamation-circle','var(--danger)');}}
+function doLogout(){S.user=null;localStorage.removeItem(SK.user);toast('Berhasil logout');updateAuthUI();if(S.page==='dashboard')go('beranda');}
+function updateAuthUI(){const isEd=S.user&&S.user.role==='editor';document.getElementById('login-btn').style.display=isEd?'none':'';document.getElementById('dash-btn').style.display=isEd?'':'none';document.getElementById('mob-login').style.display=isEd?'none':'';document.getElementById('mob-dash').style.display=isEd?'':'none';document.querySelectorAll('.editor-only').forEach(el=>el.style.display=isEd?'':'none');if(S.page==='bertumbuh')renderBertumbuh();if(S.page==='aktivitas')renderAktivitas();if(S.page==='galeri')renderGaleri();}
+function goToDash(){if(!S.user){openLogin();return;}go('dashboard');}
+
+/* 22. DASHBOARD */
+function renderDash(){if(!S.user){go('beranda');return;}document.getElementById('d-arts').textContent=S.articles.length;document.getElementById('d-acts').textContent=S.activities.length;document.getElementById('d-gals').textContent=S.gallery.length;let tc=0;Object.values(S.cmts).forEach(a=>tc+=a.length);document.getElementById('d-cmts').textContent=tc;renderDashArt();renderDashAct();renderDashGal();renderDashAbout();}
+function dashGo(p){document.querySelectorAll('.dash-panel').forEach(el=>el.style.display='none');document.getElementById(p).style.display='block';document.querySelectorAll('.dash-lnk').forEach(l=>l.classList.toggle('on',l.dataset.d===p));}
+function renderDashArt(){document.getElementById('dash-art-tb').innerHTML=S.articles.map(a=>`<tr style="border-bottom:1px solid var(--border)"><td class="py-3 px-3"><p class="font-medium text-sm">${a.title}</p></td><td class="py-3 px-3 hidden md:table-cell"><span class="badge ${badgeCls(a.category)}">${a.category}</span></td><td class="py-3 px-3 hidden md:table-cell text-xs" style="color:var(--text3)">${fmtDate(a.date)}</td><td class="py-3 px-3 text-right"><button class="btn btn-e btn-sm mr-1" onclick="editArt('${a.id}')"><i class="fa-solid fa-pen"></i></button><button class="btn btn-d btn-sm" onclick="delArt('${a.id}')"><i class="fa-solid fa-trash"></i></button></td></tr>`).join('');}
+function renderDashAct(){document.getElementById('dash-act-tb').innerHTML=S.activities.map(a=>`<tr style="border-bottom:1px solid var(--border)"><td class="py-3 px-3 font-medium text-sm">${a.title}</td><td class="py-3 px-3 hidden md:table-cell text-xs" style="color:var(--text3)">${a.location}</td><td class="py-3 px-3 hidden md:table-cell text-xs" style="color:var(--text3)">${fmtDate(a.date)}</td><td class="py-3 px-3 text-right"><button class="btn btn-e btn-sm mr-1" onclick="editAct('${a.id}')"><i class="fa-solid fa-pen"></i></button><button class="btn btn-d btn-sm" onclick="delAct('${a.id}')"><i class="fa-solid fa-trash"></i></button></td></tr>`).join('');}
+function renderDashGal(){const g=document.getElementById('dash-gal-grid');if(!g)return;if(!S.gallery.length){g.innerHTML='<p class="col-span-full text-sm py-8 text-center" style="color:var(--text3)">Belum ada foto.</p>';return;}g.innerHTML=S.gallery.map(x=>`<div class="img-wrap aspect-square rounded-lg"><img src="${x.src}" alt="Galeri"><div class="img-ov" onclick="delGal('${x.id}')"><span><i class="fa-solid fa-trash mr-1"></i>Hapus</span></div></div>`).join('');}
+function renderDashAbout(){const t=document.getElementById('d-about-text');if(t)t.value=S.about||'';const hi=S.imgs['about-hero'];if(hi){const pv=document.getElementById('d-about-hero-img'),ph=document.getElementById('d-about-hero-ph');if(pv&&ph){pv.src=hi;pv.classList.remove('hidden');ph.classList.add('hidden');}}}
+function saveAbout(){S.about=document.getElementById('d-about-text').value;save(SK.about,S.about);toast('Tentang Kami berhasil diperbarui');}
+
+/* 23. MODAL UTILS */
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+
+/* 24. SCROLL REVEAL */
+let rvObs;
+function initRV(){if(rvObs)rvObs.disconnect();rvObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show');});},{threshold:.08,rootMargin:'0px 0px -30px 0px'});document.querySelectorAll('.rv:not(.show)').forEach(el=>rvObs.observe(el));}
+
+/* 25. COUNTER */
+function initCounters(){const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const el=e.target,t=parseInt(el.dataset.t);let c=0;const s=Math.max(1,Math.ceil(t/50));const timer=setInterval(()=>{c+=s;if(c>=t){c=t;clearInterval(timer);}el.textContent=c.toLocaleString('id-ID')+'+';},30);obs.unobserve(el);}});},{threshold:.5});document.querySelectorAll('.stat-n[data-t]').forEach(c=>obs.observe(c));}
+
+/* 26. SCROLL & BTT */
+function initScroll(){const nav=document.getElementById('nav'),btt=document.getElementById('btt');window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>40);btt.classList.toggle('vis',window.scrollY>400);},{passive:true});}
+
+/* 27. KEYBOARD */
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal('login-modal');closeModal('art-modal');closeModal('act-modal');closeModal('act-detail-modal');closeLB();const mm=document.getElementById('mob-menu');if(mm.classList.contains('open'))toggleMob();}});
+
+/* 28. FOOTER KATEGORI */
+function renderFootCats(){document.getElementById('foot-cats').innerHTML=CATS.slice(0,5).map(c=>`<li><a onclick="go('bertumbuh');setTimeout(()=>setFilter('${c}'),100)" class="text-sm cursor-pointer hover:underline" style="color:var(--text3)">${c}</a></li>`).join('');}
+
+/* 29. INIT */
+function init(){load();initDark();loadImgs();renderHome();renderFootCats();updateAuthUI();initScroll();initRV();initCounters();setTimeout(()=>document.getElementById('loader').classList.add('hide'),1000);}
+document.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>
